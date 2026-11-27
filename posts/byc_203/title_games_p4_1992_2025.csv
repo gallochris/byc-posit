@@ -1,0 +1,95 @@
+conf,season,homeId,homeTeam,homePoints,awayId,awayTeam,awayPoints
+ACC,2005,52,Florida State,27,259,Virginia Tech,22
+ACC,2006,59,Georgia Tech,6,154,Wake Forest,9
+ACC,2007,103,Boston College,16,259,Virginia Tech,30
+ACC,2008,259,Virginia Tech,30,103,Boston College,12
+ACC,2009,228,Clemson,34,59,Georgia Tech,39
+ACC,2010,259,Virginia Tech,44,52,Florida State,33
+ACC,2011,228,Clemson,38,259,Virginia Tech,10
+ACC,2012,59,Georgia Tech,15,52,Florida State,21
+ACC,2013,52,Florida State,45,150,Duke,7
+ACC,2014,59,Georgia Tech,35,52,Florida State,37
+ACC,2015,228,Clemson,45,153,North Carolina,37
+ACC,2016,259,Virginia Tech,35,228,Clemson,42
+ACC,2017,228,Clemson,38,2390,Miami,3
+ACC,2018,221,Pittsburgh,10,228,Clemson,42
+ACC,2019,228,Clemson,62,258,Virginia,17
+ACC,2020,87,Notre Dame,10,228,Clemson,34
+ACC,2021,154,Wake Forest,21,221,Pittsburgh,45
+ACC,2022,153,North Carolina,10,228,Clemson,39
+ACC,2023,52,Florida State,16,97,Louisville,6
+ACC,2024,2567,SMU,31,228,Clemson,34
+ACC,2025,258,Virginia,20,150,Duke,27
+Big 12,1996,251,Texas,37,158,Nebraska,27
+Big 12,1997,158,Nebraska,54,245,Texas A&M,15
+Big 12,1998,245,Texas A&M,36,2306,Kansas State,33
+Big 12,1999,158,Nebraska,22,251,Texas,6
+Big 12,2000,201,Oklahoma,27,2306,Kansas State,24
+Big 12,2001,251,Texas,37,38,Colorado,39
+Big 12,2002,38,Colorado,7,201,Oklahoma,29
+Big 12,2003,201,Oklahoma,7,2306,Kansas State,35
+Big 12,2004,201,Oklahoma,42,38,Colorado,3
+Big 12,2005,38,Colorado,3,251,Texas,70
+Big 12,2006,201,Oklahoma,21,158,Nebraska,7
+Big 12,2007,142,Missouri,17,201,Oklahoma,38
+Big 12,2008,201,Oklahoma,62,142,Missouri,21
+Big 12,2009,158,Nebraska,12,251,Texas,13
+Big 12,2010,158,Nebraska,20,201,Oklahoma,23
+Big 12,2017,201,Oklahoma,41,2628,TCU,17
+Big 12,2018,201,Oklahoma,39,251,Texas,27
+Big 12,2019,201,Oklahoma,30,239,Baylor,23
+Big 12,2020,66,Iowa State,21,201,Oklahoma,27
+Big 12,2021,197,Oklahoma State,16,239,Baylor,21
+Big 12,2022,2628,TCU,28,2306,Kansas State,31
+Big 12,2023,251,Texas,49,197,Oklahoma State,21
+Big 12,2024,9,Arizona State,45,66,Iowa State,19
+Big 12,2025,2641,Texas Tech,34,252,BYU,7
+Big Ten,2011,127,Michigan State,39,275,Wisconsin,42
+Big Ten,2012,275,Wisconsin,70,158,Nebraska,31
+Big Ten,2013,127,Michigan State,34,194,Ohio State,24
+Big Ten,2014,194,Ohio State,59,275,Wisconsin,0
+Big Ten,2015,2294,Iowa,13,127,Michigan State,16
+Big Ten,2016,213,Penn State,38,275,Wisconsin,31
+Big Ten,2017,275,Wisconsin,21,194,Ohio State,27
+Big Ten,2018,194,Ohio State,45,77,Northwestern,24
+Big Ten,2019,275,Wisconsin,21,194,Ohio State,34
+Big Ten,2020,194,Ohio State,22,77,Northwestern,10
+Big Ten,2021,2294,Iowa,3,130,Michigan,42
+Big Ten,2022,130,Michigan,43,2509,Purdue,22
+Big Ten,2023,2294,Iowa,0,130,Michigan,26
+Big Ten,2024,2483,Oregon,45,213,Penn State,37
+Big Ten,2025,194,Ohio State,10,84,Indiana,13
+SEC,1992,333,Alabama,28,57,Florida,21
+SEC,1993,333,Alabama,13,57,Florida,28
+SEC,1994,57,Florida,24,333,Alabama,23
+SEC,1995,57,Florida,34,8,Arkansas,3
+SEC,1996,57,Florida,45,333,Alabama,30
+SEC,1997,2633,Tennessee,30,2,Auburn,29
+SEC,1998,2633,Tennessee,24,344,Mississippi State,14
+SEC,1999,333,Alabama,34,57,Florida,7
+SEC,2000,57,Florida,28,2,Auburn,6
+SEC,2001,99,LSU,31,2633,Tennessee,20
+SEC,2002,8,Arkansas,3,61,Georgia,30
+SEC,2003,61,Georgia,13,99,LSU,34
+SEC,2004,2633,Tennessee,28,2,Auburn,38
+SEC,2005,99,LSU,14,61,Georgia,34
+SEC,2006,57,Florida,38,8,Arkansas,28
+SEC,2007,99,LSU,21,2633,Tennessee,14
+SEC,2008,57,Florida,31,333,Alabama,20
+SEC,2009,333,Alabama,32,57,Florida,13
+SEC,2010,2579,South Carolina,17,2,Auburn,56
+SEC,2011,99,LSU,42,61,Georgia,10
+SEC,2012,61,Georgia,28,333,Alabama,32
+SEC,2013,2,Auburn,59,142,Missouri,42
+SEC,2014,142,Missouri,13,333,Alabama,42
+SEC,2015,333,Alabama,29,57,Florida,15
+SEC,2016,57,Florida,16,333,Alabama,54
+SEC,2017,2,Auburn,7,61,Georgia,28
+SEC,2018,61,Georgia,28,333,Alabama,35
+SEC,2019,99,LSU,37,61,Georgia,10
+SEC,2020,57,Florida,46,333,Alabama,52
+SEC,2021,333,Alabama,41,61,Georgia,24
+SEC,2022,61,Georgia,50,99,LSU,30
+SEC,2023,333,Alabama,27,61,Georgia,24
+SEC,2024,251,Texas,19,61,Georgia,22
+SEC,2025,333,Alabama,7,61,Georgia,28

@@ -1,0 +1,477 @@
+season,seasonType,opp,opp_cls,home,tp,op,win
+1988,regular,South Carolina,fbs,FALSE,10,31,FALSE
+1988,regular,Oklahoma,fbs,TRUE,0,28,FALSE
+1988,regular,Louisville,fbs,TRUE,34,38,FALSE
+1988,regular,Auburn,fbs,FALSE,21,47,FALSE
+1988,regular,Wake Forest,fbs,FALSE,24,42,FALSE
+1988,regular,NC State,fbs,TRUE,3,48,FALSE
+1988,regular,Georgia Tech,fbs,TRUE,20,17,TRUE
+1988,regular,Maryland,fbs,TRUE,38,41,FALSE
+1988,regular,Clemson,fbs,FALSE,14,37,FALSE
+1988,regular,Virginia,fbs,TRUE,24,27,FALSE
+1988,regular,Duke,fbs,FALSE,29,35,FALSE
+1989,regular,VMI,fcs,TRUE,49,7,TRUE
+1989,regular,Kentucky,fbs,FALSE,6,13,FALSE
+1989,regular,NC State,fbs,FALSE,6,40,FALSE
+1989,regular,Navy,fbs,TRUE,7,12,FALSE
+1989,regular,Wake Forest,fbs,TRUE,16,17,FALSE
+1989,regular,Virginia,fbs,FALSE,17,50,FALSE
+1989,regular,Georgia Tech,fbs,FALSE,14,17,FALSE
+1989,regular,Maryland,fbs,FALSE,0,38,FALSE
+1989,regular,Clemson,fbs,TRUE,3,35,FALSE
+1989,regular,South Carolina,fbs,TRUE,20,27,FALSE
+1989,regular,Duke,fbs,TRUE,0,41,FALSE
+1990,regular,Miami (OH),fbs,TRUE,34,0,TRUE
+1990,regular,South Carolina,fbs,FALSE,5,27,FALSE
+1990,regular,UConn,fcs,TRUE,48,21,TRUE
+1990,regular,Kentucky,fbs,TRUE,16,13,TRUE
+1990,regular,NC State,fbs,TRUE,9,12,FALSE
+1990,regular,Wake Forest,fbs,FALSE,31,24,TRUE
+1990,regular,Georgia Tech,fbs,FALSE,13,13,FALSE
+1990,regular,Maryland,fbs,TRUE,34,10,TRUE
+1990,regular,Clemson,fbs,FALSE,3,20,FALSE
+1990,regular,Virginia,fbs,TRUE,10,24,FALSE
+1990,regular,Duke,fbs,FALSE,24,22,TRUE
+1991,regular,Cincinnati,fbs,TRUE,51,16,TRUE
+1991,regular,Army,fbs,FALSE,20,12,TRUE
+1991,regular,NC State,fbs,FALSE,7,24,FALSE
+1991,regular,William & Mary,fcs,TRUE,59,36,TRUE
+1991,regular,Wake Forest,fbs,TRUE,24,10,TRUE
+1991,regular,Virginia,fbs,FALSE,9,14,FALSE
+1991,regular,Georgia Tech,fbs,FALSE,14,35,FALSE
+1991,regular,Maryland,fbs,TRUE,24,0,TRUE
+1991,regular,Clemson,fbs,TRUE,6,21,FALSE
+1991,regular,South Carolina,fbs,TRUE,21,17,TRUE
+1991,regular,Duke,fbs,TRUE,47,14,TRUE
+1992,regular,Wake Forest,fbs,FALSE,35,17,TRUE
+1992,regular,Furman,fcs,TRUE,28,0,TRUE
+1992,regular,Army,fbs,TRUE,22,9,TRUE
+1992,regular,NC State,fbs,TRUE,20,27,FALSE
+1992,regular,Navy,fbs,TRUE,28,14,TRUE
+1992,regular,Florida State,fbs,FALSE,13,36,FALSE
+1992,regular,Virginia,fbs,TRUE,27,7,TRUE
+1992,regular,Georgia Tech,fbs,TRUE,26,14,TRUE
+1992,regular,Maryland,fbs,FALSE,31,24,TRUE
+1992,regular,Clemson,fbs,FALSE,7,40,FALSE
+1992,regular,Duke,fbs,FALSE,31,28,TRUE
+1992,postseason,Mississippi State,fbs,FALSE,21,17,TRUE
+1993,regular,USC,fbs,FALSE,31,9,TRUE
+1993,regular,Ohio,fbs,TRUE,44,3,TRUE
+1993,regular,Maryland,fbs,TRUE,59,42,TRUE
+1993,regular,Florida State,fbs,TRUE,7,33,FALSE
+1993,regular,NC State,fbs,FALSE,35,14,TRUE
+1993,regular,UTEP,fbs,TRUE,45,39,TRUE
+1993,regular,Wake Forest,fbs,TRUE,45,35,TRUE
+1993,regular,Georgia Tech,fbs,FALSE,41,3,TRUE
+1993,regular,Virginia,fbs,FALSE,10,17,FALSE
+1993,regular,Clemson,fbs,TRUE,24,0,TRUE
+1993,regular,Tulane,fbs,FALSE,42,10,TRUE
+1993,regular,Duke,fbs,TRUE,38,24,TRUE
+1993,postseason,Alabama,fbs,FALSE,10,24,FALSE
+1994,regular,TCU,fbs,TRUE,27,17,TRUE
+1994,regular,Tulane,fbs,TRUE,49,0,TRUE
+1994,regular,Florida State,fbs,FALSE,18,31,FALSE
+1994,regular,SMU,fbs,FALSE,28,24,TRUE
+1994,regular,Georgia Tech,fbs,TRUE,31,24,TRUE
+1994,regular,Maryland,fbs,TRUE,41,17,TRUE
+1994,regular,Virginia,fbs,FALSE,10,34,FALSE
+1994,regular,NC State,fbs,TRUE,31,17,TRUE
+1994,regular,Clemson,fbs,TRUE,17,28,FALSE
+1994,regular,Wake Forest,fbs,FALSE,50,0,TRUE
+1994,regular,Duke,fbs,FALSE,41,40,TRUE
+1994,postseason,Texas,fbs,FALSE,31,35,FALSE
+1995,regular,Syracuse,fbs,TRUE,9,20,FALSE
+1995,regular,Maryland,fbs,FALSE,18,32,FALSE
+1995,regular,Louisville,fbs,FALSE,17,10,TRUE
+1995,regular,Ohio,fbs,TRUE,62,0,TRUE
+1995,regular,Virginia,fbs,TRUE,22,17,TRUE
+1995,regular,Georgia Tech,fbs,FALSE,25,27,FALSE
+1995,regular,Wake Forest,fbs,TRUE,31,7,TRUE
+1995,regular,Clemson,fbs,FALSE,10,17,FALSE
+1995,regular,Florida State,fbs,TRUE,12,28,FALSE
+1995,regular,Duke,fbs,TRUE,28,24,TRUE
+1995,regular,NC State,fbs,FALSE,30,28,TRUE
+1995,postseason,Arkansas,fbs,FALSE,20,10,TRUE
+1996,regular,Clemson,fbs,TRUE,45,0,TRUE
+1996,regular,Syracuse,fbs,FALSE,27,10,TRUE
+1996,regular,Georgia Tech,fbs,TRUE,16,0,TRUE
+1996,regular,Florida State,fbs,FALSE,0,13,FALSE
+1996,regular,Wake Forest,fbs,FALSE,45,6,TRUE
+1996,regular,Maryland,fbs,TRUE,38,7,TRUE
+1996,regular,Houston,fbs,FALSE,42,14,TRUE
+1996,regular,NC State,fbs,TRUE,52,20,TRUE
+1996,regular,Louisville,fbs,TRUE,28,10,TRUE
+1996,regular,Virginia,fbs,FALSE,17,20,FALSE
+1996,regular,Duke,fbs,FALSE,27,10,TRUE
+1996,postseason,West Virginia,fbs,FALSE,20,13,TRUE
+1997,regular,Indiana,fbs,TRUE,23,6,TRUE
+1997,regular,Stanford,fbs,TRUE,28,17,TRUE
+1997,regular,Maryland,fbs,FALSE,40,14,TRUE
+1997,regular,Virginia,fbs,TRUE,48,20,TRUE
+1997,regular,TCU,fbs,FALSE,31,10,TRUE
+1997,regular,Wake Forest,fbs,TRUE,30,12,TRUE
+1997,regular,NC State,fbs,FALSE,20,7,TRUE
+1997,regular,Georgia Tech,fbs,FALSE,16,13,TRUE
+1997,regular,Florida State,fbs,TRUE,3,20,FALSE
+1997,regular,Clemson,fbs,FALSE,17,10,TRUE
+1997,regular,Duke,fbs,TRUE,50,14,TRUE
+1997,postseason,Virginia Tech,fbs,FALSE,42,3,TRUE
+1998,regular,Miami (OH),fbs,TRUE,10,13,FALSE
+1998,regular,Stanford,fbs,FALSE,34,37,FALSE
+1998,regular,Georgia Tech,fbs,TRUE,21,43,FALSE
+1998,regular,Clemson,fbs,TRUE,21,14,TRUE
+1998,regular,Pittsburgh,fbs,TRUE,29,10,TRUE
+1998,regular,Wake Forest,fbs,FALSE,38,31,TRUE
+1998,regular,Florida State,fbs,FALSE,13,39,FALSE
+1998,regular,Maryland,fbs,TRUE,24,13,TRUE
+1998,regular,Virginia,fbs,FALSE,13,30,FALSE
+1998,regular,Duke,fbs,FALSE,28,6,TRUE
+1998,regular,NC State,fbs,TRUE,37,34,TRUE
+1998,postseason,San Diego State,fbs,FALSE,20,13,TRUE
+1999,regular,Virginia,fbs,TRUE,17,20,FALSE
+1999,regular,Indiana,fbs,FALSE,42,30,TRUE
+1999,regular,Florida State,fbs,TRUE,10,42,FALSE
+1999,regular,Clemson,fbs,FALSE,20,31,FALSE
+1999,regular,Georgia Tech,fbs,FALSE,24,31,FALSE
+1999,regular,Houston,fbs,TRUE,12,20,FALSE
+1999,regular,Maryland,fbs,FALSE,7,45,FALSE
+1999,regular,Furman,fcs,TRUE,3,28,FALSE
+1999,regular,Wake Forest,fbs,TRUE,3,19,FALSE
+1999,regular,NC State,fbs,TRUE,10,6,TRUE
+1999,regular,Duke,fbs,TRUE,38,0,TRUE
+2000,regular,Tulsa,fbs,TRUE,30,9,TRUE
+2000,regular,Wake Forest,fbs,FALSE,35,14,TRUE
+2000,regular,Florida State,fbs,FALSE,14,63,FALSE
+2000,regular,Marshall,fbs,TRUE,20,15,TRUE
+2000,regular,Georgia Tech,fbs,TRUE,28,42,FALSE
+2000,regular,NC State,fbs,TRUE,20,38,FALSE
+2000,regular,Clemson,fbs,TRUE,24,38,FALSE
+2000,regular,Virginia,fbs,FALSE,6,17,FALSE
+2000,regular,Pittsburgh,fbs,FALSE,20,17,TRUE
+2000,regular,Maryland,fbs,TRUE,13,10,TRUE
+2000,regular,Duke,fbs,FALSE,59,21,TRUE
+2001,regular,Oklahoma,fbs,FALSE,0,10,FALSE
+2001,regular,Maryland,fbs,FALSE,7,23,FALSE
+2001,regular,Texas,fbs,FALSE,14,44,FALSE
+2001,regular,Florida State,fbs,TRUE,41,9,TRUE
+2001,regular,NC State,fbs,FALSE,17,9,TRUE
+2001,regular,East Carolina,fbs,TRUE,24,21,TRUE
+2001,regular,Virginia,fbs,TRUE,30,24,TRUE
+2001,regular,Clemson,fbs,FALSE,38,3,TRUE
+2001,regular,Georgia Tech,fbs,FALSE,21,28,FALSE
+2001,regular,Wake Forest,fbs,TRUE,31,32,FALSE
+2001,regular,Duke,fbs,TRUE,52,17,TRUE
+2001,regular,SMU,fbs,TRUE,19,10,TRUE
+2001,postseason,Auburn,fbs,FALSE,16,10,TRUE
+2002,regular,Miami (OH),fbs,TRUE,21,27,FALSE
+2002,regular,Syracuse,fbs,FALSE,30,22,TRUE
+2002,regular,Texas,fbs,TRUE,21,52,FALSE
+2002,regular,Georgia Tech,fbs,TRUE,13,21,FALSE
+2002,regular,Arizona State,fbs,FALSE,38,35,TRUE
+2002,regular,NC State,fbs,TRUE,17,34,FALSE
+2002,regular,Virginia,fbs,FALSE,27,37,FALSE
+2002,regular,Wake Forest,fbs,FALSE,0,31,FALSE
+2002,regular,Maryland,fbs,TRUE,7,59,FALSE
+2002,regular,Clemson,fbs,TRUE,12,42,FALSE
+2002,regular,Florida State,fbs,FALSE,14,40,FALSE
+2002,regular,Duke,fbs,FALSE,23,21,TRUE
+2003,regular,Florida State,fbs,TRUE,0,37,FALSE
+2003,regular,Syracuse,fbs,TRUE,47,49,FALSE
+2003,regular,Wisconsin,fbs,FALSE,27,38,FALSE
+2003,regular,NC State,fbs,FALSE,34,47,FALSE
+2003,regular,Virginia,fbs,TRUE,13,38,FALSE
+2003,regular,East Carolina,fbs,FALSE,28,17,TRUE
+2003,regular,Arizona State,fbs,TRUE,31,33,FALSE
+2003,regular,Clemson,fbs,FALSE,28,36,FALSE
+2003,regular,Maryland,fbs,FALSE,21,59,FALSE
+2003,regular,Wake Forest,fbs,TRUE,42,34,TRUE
+2003,regular,Georgia Tech,fbs,FALSE,24,41,FALSE
+2003,regular,Duke,fbs,TRUE,22,30,FALSE
+2004,regular,William & Mary,fcs,TRUE,49,38,TRUE
+2004,regular,Virginia,fbs,FALSE,24,56,FALSE
+2004,regular,Georgia Tech,fbs,TRUE,34,13,TRUE
+2004,regular,Louisville,fbs,TRUE,0,34,FALSE
+2004,regular,Florida State,fbs,FALSE,16,38,FALSE
+2004,regular,NC State,fbs,TRUE,30,24,TRUE
+2004,regular,Utah,fbs,FALSE,16,46,FALSE
+2004,regular,Miami,fbs,TRUE,31,28,TRUE
+2004,regular,Virginia Tech,fbs,TRUE,24,27,FALSE
+2004,regular,Wake Forest,fbs,FALSE,31,24,TRUE
+2004,regular,Duke,fbs,FALSE,40,17,TRUE
+2004,postseason,Boston College,fbs,FALSE,24,37,FALSE
+2005,regular,Georgia Tech,fbs,FALSE,21,27,FALSE
+2005,regular,Wisconsin,fbs,TRUE,5,14,FALSE
+2005,regular,NC State,fbs,FALSE,31,24,TRUE
+2005,regular,Utah,fbs,TRUE,31,17,TRUE
+2005,regular,Louisville,fbs,FALSE,14,69,FALSE
+2005,regular,Virginia,fbs,TRUE,7,5,TRUE
+2005,regular,Miami,fbs,FALSE,16,34,FALSE
+2005,regular,Boston College,fbs,TRUE,16,14,TRUE
+2005,regular,Maryland,fbs,TRUE,30,33,FALSE
+2005,regular,Duke,fbs,TRUE,24,21,TRUE
+2005,regular,Virginia Tech,fbs,FALSE,3,30,FALSE
+2006,regular,Rutgers,fbs,TRUE,16,21,FALSE
+2006,regular,Virginia Tech,fbs,TRUE,10,35,FALSE
+2006,regular,Furman,fcs,TRUE,45,42,TRUE
+2006,regular,Clemson,fbs,FALSE,7,52,FALSE
+2006,regular,Miami,fbs,FALSE,7,27,FALSE
+2006,regular,South Florida,fbs,TRUE,20,37,FALSE
+2006,regular,Virginia,fbs,FALSE,0,23,FALSE
+2006,regular,Wake Forest,fbs,TRUE,17,24,FALSE
+2006,regular,Notre Dame,fbs,FALSE,26,45,FALSE
+2006,regular,Georgia Tech,fbs,TRUE,0,7,FALSE
+2006,regular,NC State,fbs,TRUE,23,9,TRUE
+2006,regular,Duke,fbs,FALSE,45,44,TRUE
+2007,regular,James Madison,fcs,TRUE,37,14,TRUE
+2007,regular,East Carolina,fbs,FALSE,31,34,FALSE
+2007,regular,Virginia,fbs,TRUE,20,22,FALSE
+2007,regular,South Florida,fbs,FALSE,10,37,FALSE
+2007,regular,Virginia Tech,fbs,FALSE,10,17,FALSE
+2007,regular,Miami,fbs,TRUE,33,27,TRUE
+2007,regular,South Carolina,fbs,TRUE,15,21,FALSE
+2007,regular,Wake Forest,fbs,FALSE,10,37,FALSE
+2007,regular,Maryland,fbs,TRUE,16,13,TRUE
+2007,regular,NC State,fbs,FALSE,27,31,FALSE
+2007,regular,Georgia Tech,fbs,FALSE,25,27,FALSE
+2007,regular,Duke,fbs,TRUE,20,14,TRUE
+2008,regular,McNeese,fcs,TRUE,35,27,TRUE
+2008,regular,Rutgers,fbs,FALSE,44,12,TRUE
+2008,regular,Virginia Tech,fbs,TRUE,17,20,FALSE
+2008,regular,Miami,fbs,FALSE,28,24,TRUE
+2008,regular,UConn,fbs,TRUE,38,12,TRUE
+2008,regular,Notre Dame,fbs,TRUE,29,24,TRUE
+2008,regular,Virginia,fbs,FALSE,13,16,FALSE
+2008,regular,Boston College,fbs,TRUE,45,24,TRUE
+2008,regular,Georgia Tech,fbs,TRUE,28,7,TRUE
+2008,regular,Maryland,fbs,FALSE,15,17,FALSE
+2008,regular,NC State,fbs,TRUE,10,41,FALSE
+2008,regular,Duke,fbs,FALSE,28,20,TRUE
+2008,postseason,West Virginia,fbs,FALSE,30,31,FALSE
+2009,regular,The Citadel,fcs,TRUE,40,6,TRUE
+2009,regular,UConn,fbs,FALSE,12,10,TRUE
+2009,regular,East Carolina,fbs,TRUE,31,17,TRUE
+2009,regular,Georgia Tech,fbs,FALSE,7,24,FALSE
+2009,regular,Virginia,fbs,TRUE,3,16,FALSE
+2009,regular,Georgia Southern,fcs,TRUE,42,12,TRUE
+2009,regular,Florida State,fbs,TRUE,27,30,FALSE
+2009,regular,Virginia Tech,fbs,FALSE,20,17,TRUE
+2009,regular,Duke,fbs,TRUE,19,6,TRUE
+2009,regular,Miami,fbs,TRUE,33,24,TRUE
+2009,regular,Boston College,fbs,FALSE,31,13,TRUE
+2009,regular,NC State,fbs,FALSE,27,28,FALSE
+2009,postseason,Pittsburgh,fbs,FALSE,17,19,FALSE
+2010,regular,LSU,fbs,FALSE,24,30,FALSE
+2010,regular,Georgia Tech,fbs,TRUE,24,30,FALSE
+2010,regular,Rutgers,fbs,FALSE,17,13,TRUE
+2010,regular,East Carolina,fbs,TRUE,42,17,TRUE
+2010,regular,Clemson,fbs,TRUE,21,16,TRUE
+2010,regular,Virginia,fbs,FALSE,44,10,TRUE
+2010,regular,Miami,fbs,FALSE,10,33,FALSE
+2010,regular,William & Mary,fcs,TRUE,21,17,TRUE
+2010,regular,Florida State,fbs,FALSE,37,35,TRUE
+2010,regular,Virginia Tech,fbs,TRUE,10,26,FALSE
+2010,regular,NC State,fbs,TRUE,25,29,FALSE
+2010,regular,Duke,fbs,FALSE,24,19,TRUE
+2010,postseason,Tennessee,fbs,FALSE,30,27,TRUE
+2011,regular,James Madison,fcs,TRUE,42,10,TRUE
+2011,regular,Rutgers,fbs,TRUE,24,22,TRUE
+2011,regular,Virginia,fbs,TRUE,28,17,TRUE
+2011,regular,Georgia Tech,fbs,FALSE,28,35,FALSE
+2011,regular,East Carolina,fbs,FALSE,35,20,TRUE
+2011,regular,Louisville,fbs,TRUE,14,7,TRUE
+2011,regular,Miami,fbs,TRUE,24,30,FALSE
+2011,regular,Clemson,fbs,FALSE,38,59,FALSE
+2011,regular,Wake Forest,fbs,TRUE,49,24,TRUE
+2011,regular,NC State,fbs,FALSE,0,13,FALSE
+2011,regular,Virginia Tech,fbs,FALSE,21,24,FALSE
+2011,regular,Duke,fbs,TRUE,37,21,TRUE
+2011,postseason,Missouri,fbs,FALSE,24,41,FALSE
+2012,regular,Elon,fcs,TRUE,62,0,TRUE
+2012,regular,Wake Forest,fbs,FALSE,27,28,FALSE
+2012,regular,Louisville,fbs,FALSE,34,39,FALSE
+2012,regular,East Carolina,fbs,TRUE,27,6,TRUE
+2012,regular,Idaho,fbs,TRUE,66,0,TRUE
+2012,regular,Virginia Tech,fbs,TRUE,48,34,TRUE
+2012,regular,Miami,fbs,FALSE,18,14,TRUE
+2012,regular,Duke,fbs,FALSE,30,33,FALSE
+2012,regular,NC State,fbs,TRUE,43,35,TRUE
+2012,regular,Georgia Tech,fbs,TRUE,50,68,FALSE
+2012,regular,Virginia,fbs,FALSE,37,13,TRUE
+2012,regular,Maryland,fbs,TRUE,45,38,TRUE
+2013,regular,South Carolina,fbs,FALSE,10,27,FALSE
+2013,regular,Middle Tennessee,fbs,TRUE,40,20,TRUE
+2013,regular,Georgia Tech,fbs,FALSE,20,28,FALSE
+2013,regular,East Carolina,fbs,TRUE,31,55,FALSE
+2013,regular,Virginia Tech,fbs,FALSE,17,27,FALSE
+2013,regular,Miami,fbs,TRUE,23,27,FALSE
+2013,regular,Boston College,fbs,TRUE,34,10,TRUE
+2013,regular,NC State,fbs,FALSE,27,19,TRUE
+2013,regular,Virginia,fbs,TRUE,45,14,TRUE
+2013,regular,Pittsburgh,fbs,FALSE,34,27,TRUE
+2013,regular,Old Dominion,fcs,TRUE,80,20,TRUE
+2013,regular,Duke,fbs,TRUE,25,27,FALSE
+2013,postseason,Cincinnati,fbs,FALSE,39,17,TRUE
+2014,regular,Liberty,fcs,TRUE,56,29,TRUE
+2014,regular,San Diego State,fbs,TRUE,31,27,TRUE
+2014,regular,East Carolina,fbs,FALSE,41,70,FALSE
+2014,regular,Clemson,fbs,FALSE,35,50,FALSE
+2014,regular,Virginia Tech,fbs,TRUE,17,34,FALSE
+2014,regular,Notre Dame,fbs,FALSE,43,50,FALSE
+2014,regular,Georgia Tech,fbs,TRUE,48,43,TRUE
+2014,regular,Virginia,fbs,FALSE,28,27,TRUE
+2014,regular,Miami,fbs,FALSE,20,47,FALSE
+2014,regular,Pittsburgh,fbs,TRUE,40,35,TRUE
+2014,regular,Duke,fbs,FALSE,45,20,TRUE
+2014,regular,NC State,fbs,TRUE,7,35,FALSE
+2014,postseason,Rutgers,fbs,FALSE,21,40,FALSE
+2015,regular,South Carolina,fbs,FALSE,13,17,FALSE
+2015,regular,North Carolina A&T,fcs,TRUE,53,14,TRUE
+2015,regular,Illinois,fbs,TRUE,48,14,TRUE
+2015,regular,Delaware,fcs,TRUE,41,14,TRUE
+2015,regular,Georgia Tech,fbs,FALSE,38,31,TRUE
+2015,regular,Wake Forest,fbs,TRUE,50,14,TRUE
+2015,regular,Virginia,fbs,TRUE,26,13,TRUE
+2015,regular,Pittsburgh,fbs,FALSE,26,19,TRUE
+2015,regular,Duke,fbs,TRUE,66,31,TRUE
+2015,regular,Miami,fbs,TRUE,59,21,TRUE
+2015,regular,Virginia Tech,fbs,FALSE,30,27,TRUE
+2015,regular,NC State,fbs,FALSE,45,34,TRUE
+2015,regular,Clemson,fbs,FALSE,37,45,FALSE
+2015,postseason,Baylor,fbs,FALSE,38,49,FALSE
+2016,regular,Georgia,fbs,FALSE,24,33,FALSE
+2016,regular,Illinois,fbs,FALSE,48,23,TRUE
+2016,regular,James Madison,fcs,TRUE,56,28,TRUE
+2016,regular,Pittsburgh,fbs,TRUE,37,36,TRUE
+2016,regular,Florida State,fbs,FALSE,37,35,TRUE
+2016,regular,Virginia Tech,fbs,TRUE,3,34,FALSE
+2016,regular,Miami,fbs,FALSE,20,13,TRUE
+2016,regular,Virginia,fbs,FALSE,35,14,TRUE
+2016,regular,Georgia Tech,fbs,TRUE,48,20,TRUE
+2016,regular,Duke,fbs,FALSE,27,28,FALSE
+2016,regular,The Citadel,fcs,TRUE,41,7,TRUE
+2016,regular,NC State,fbs,TRUE,21,28,FALSE
+2016,postseason,Stanford,fbs,FALSE,23,25,FALSE
+2017,regular,California,fbs,TRUE,30,35,FALSE
+2017,regular,Louisville,fbs,TRUE,35,47,FALSE
+2017,regular,Old Dominion,fbs,FALSE,53,23,TRUE
+2017,regular,Duke,fbs,TRUE,17,27,FALSE
+2017,regular,Georgia Tech,fbs,FALSE,7,33,FALSE
+2017,regular,Notre Dame,fbs,TRUE,10,33,FALSE
+2017,regular,Virginia,fbs,TRUE,14,20,FALSE
+2017,regular,Virginia Tech,fbs,FALSE,7,59,FALSE
+2017,regular,Miami,fbs,TRUE,19,24,FALSE
+2017,regular,Pittsburgh,fbs,FALSE,34,31,TRUE
+2017,regular,Western Carolina,fcs,TRUE,65,10,TRUE
+2017,regular,NC State,fbs,FALSE,21,33,FALSE
+2018,regular,California,fbs,FALSE,17,24,FALSE
+2018,regular,East Carolina,fbs,FALSE,19,41,FALSE
+2018,regular,Pittsburgh,fbs,TRUE,38,35,TRUE
+2018,regular,Miami,fbs,FALSE,10,47,FALSE
+2018,regular,Virginia Tech,fbs,TRUE,19,22,FALSE
+2018,regular,Syracuse,fbs,FALSE,37,40,FALSE
+2018,regular,Virginia,fbs,FALSE,21,31,FALSE
+2018,regular,Georgia Tech,fbs,TRUE,28,38,FALSE
+2018,regular,Duke,fbs,FALSE,35,42,FALSE
+2018,regular,Western Carolina,fcs,TRUE,49,26,TRUE
+2018,regular,NC State,fbs,TRUE,28,34,FALSE
+2019,regular,South Carolina,fbs,FALSE,24,20,TRUE
+2019,regular,Miami,fbs,TRUE,28,25,TRUE
+2019,regular,Wake Forest,fbs,FALSE,18,24,FALSE
+2019,regular,App State,fbs,TRUE,31,34,FALSE
+2019,regular,Clemson,fbs,TRUE,20,21,FALSE
+2019,regular,Georgia Tech,fbs,FALSE,38,22,TRUE
+2019,regular,Virginia Tech,fbs,FALSE,41,43,FALSE
+2019,regular,Duke,fbs,TRUE,20,17,TRUE
+2019,regular,Virginia,fbs,TRUE,31,38,FALSE
+2019,regular,Pittsburgh,fbs,FALSE,27,34,FALSE
+2019,regular,Mercer,fcs,TRUE,56,7,TRUE
+2019,regular,NC State,fbs,FALSE,41,10,TRUE
+2019,postseason,Temple,fbs,FALSE,55,13,TRUE
+2020,regular,Syracuse,fbs,TRUE,31,6,TRUE
+2020,regular,Boston College,fbs,FALSE,26,22,TRUE
+2020,regular,Virginia Tech,fbs,TRUE,56,45,TRUE
+2020,regular,Florida State,fbs,FALSE,28,31,FALSE
+2020,regular,NC State,fbs,TRUE,48,21,TRUE
+2020,regular,Virginia,fbs,FALSE,41,44,FALSE
+2020,regular,Duke,fbs,FALSE,56,24,TRUE
+2020,regular,Wake Forest,fbs,TRUE,59,53,TRUE
+2020,regular,Notre Dame,fbs,TRUE,17,31,FALSE
+2020,regular,Western Carolina,fcs,TRUE,49,9,TRUE
+2020,regular,Miami,fbs,FALSE,62,26,TRUE
+2020,postseason,Texas A&M,fbs,FALSE,27,41,FALSE
+2021,regular,Virginia Tech,fbs,FALSE,10,17,FALSE
+2021,regular,Georgia State,fbs,TRUE,59,17,TRUE
+2021,regular,Virginia,fbs,TRUE,59,39,TRUE
+2021,regular,Georgia Tech,fbs,FALSE,22,45,FALSE
+2021,regular,Duke,fbs,TRUE,38,7,TRUE
+2021,regular,Florida State,fbs,TRUE,25,35,FALSE
+2021,regular,Miami,fbs,TRUE,45,42,TRUE
+2021,regular,Notre Dame,fbs,FALSE,34,44,FALSE
+2021,regular,Wake Forest,fbs,TRUE,58,55,TRUE
+2021,regular,Pittsburgh,fbs,FALSE,23,30,FALSE
+2021,regular,Wofford,fcs,TRUE,34,14,TRUE
+2021,regular,NC State,fbs,FALSE,30,34,FALSE
+2021,postseason,South Carolina,fbs,FALSE,21,38,FALSE
+2022,regular,Florida A&M,fcs,TRUE,56,24,TRUE
+2022,regular,App State,fbs,FALSE,63,61,TRUE
+2022,regular,Georgia State,fbs,FALSE,35,28,TRUE
+2022,regular,Notre Dame,fbs,TRUE,32,45,FALSE
+2022,regular,Virginia Tech,fbs,TRUE,41,10,TRUE
+2022,regular,Miami,fbs,FALSE,27,24,TRUE
+2022,regular,Duke,fbs,FALSE,38,35,TRUE
+2022,regular,Pittsburgh,fbs,TRUE,42,24,TRUE
+2022,regular,Virginia,fbs,FALSE,31,28,TRUE
+2022,regular,Wake Forest,fbs,FALSE,36,34,TRUE
+2022,regular,Georgia Tech,fbs,TRUE,17,21,FALSE
+2022,regular,NC State,fbs,TRUE,27,30,FALSE
+2022,regular,Clemson,fbs,FALSE,10,39,FALSE
+2022,postseason,Oregon,fbs,FALSE,27,28,FALSE
+2023,regular,South Carolina,fbs,FALSE,31,17,TRUE
+2023,regular,App State,fbs,TRUE,40,34,TRUE
+2023,regular,Minnesota,fbs,TRUE,31,13,TRUE
+2023,regular,Pittsburgh,fbs,FALSE,41,24,TRUE
+2023,regular,Syracuse,fbs,TRUE,40,7,TRUE
+2023,regular,Miami,fbs,TRUE,41,31,TRUE
+2023,regular,Virginia,fbs,TRUE,27,31,FALSE
+2023,regular,Georgia Tech,fbs,FALSE,42,46,FALSE
+2023,regular,Campbell,fcs,TRUE,59,7,TRUE
+2023,regular,Duke,fbs,TRUE,47,45,TRUE
+2023,regular,Clemson,fbs,FALSE,20,31,FALSE
+2023,regular,NC State,fbs,FALSE,20,39,FALSE
+2023,postseason,West Virginia,fbs,FALSE,10,30,FALSE
+2024,regular,Minnesota,fbs,FALSE,19,17,TRUE
+2024,regular,Charlotte,fbs,TRUE,38,20,TRUE
+2024,regular,North Carolina Central,fcs,TRUE,45,10,TRUE
+2024,regular,James Madison,fbs,TRUE,50,70,FALSE
+2024,regular,Duke,fbs,FALSE,20,21,FALSE
+2024,regular,Pittsburgh,fbs,TRUE,24,34,FALSE
+2024,regular,Georgia Tech,fbs,TRUE,34,41,FALSE
+2024,regular,Virginia,fbs,FALSE,41,14,TRUE
+2024,regular,Florida State,fbs,FALSE,35,11,TRUE
+2024,regular,Wake Forest,fbs,TRUE,31,24,TRUE
+2024,regular,Boston College,fbs,FALSE,21,41,FALSE
+2024,regular,NC State,fbs,TRUE,30,35,FALSE
+2024,postseason,UConn,fbs,FALSE,14,27,FALSE
+2025,regular,TCU,fbs,TRUE,14,48,FALSE
+2025,regular,Charlotte,fbs,FALSE,20,3,TRUE
+2025,regular,Richmond,fcs,TRUE,41,6,TRUE
+2025,regular,UCF,fbs,FALSE,9,34,FALSE
+2025,regular,Clemson,fbs,TRUE,10,38,FALSE
+2025,regular,California,fbs,FALSE,18,21,FALSE
+2025,regular,Virginia,fbs,TRUE,16,17,FALSE
+2025,regular,Syracuse,fbs,FALSE,27,10,TRUE
+2025,regular,Stanford,fbs,TRUE,20,15,TRUE
+2025,regular,Wake Forest,fbs,FALSE,12,28,FALSE
+2025,regular,Duke,fbs,TRUE,25,32,FALSE
+2025,regular,NC State,fbs,FALSE,19,42,FALSE
+2026,regular,TCU,fbs,FALSE,15,10,TRUE
+2026,regular,East Tennessee State,fcs,TRUE,35,3,TRUE
+2026,regular,Clemson,fbs,FALSE,20,28,FALSE
+2026,regular,Notre Dame,fbs,TRUE,26,37,FALSE
+2026,regular,Pittsburgh,fbs,FALSE,21,17,TRUE
+2026,regular,Duke,fbs,FALSE,24,20,TRUE
+2026,regular,Syracuse,fbs,TRUE,30,31,FALSE
+2026,regular,Miami,fbs,TRUE,35,38,FALSE
+2026,regular,UConn,fbs,FALSE,38,21,TRUE
+2026,regular,Louisville,fbs,TRUE,14,16,FALSE
+2026,regular,Virginia,fbs,FALSE,24,41,FALSE

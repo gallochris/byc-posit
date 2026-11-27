@@ -1,0 +1,569 @@
+---
+title: "204: Must win or can't lose?"
+date: "2026-11-27"
+categories:
+  - gt
+  - gtUtils
+format:
+  html:
+    code-fold: true
+    code-summary: "Code"
+editor: visual
+---
+
+### Shared setup
+
+```{r setup, warning=FALSE, message=FALSE}
+navy <- "#13294B"
+carolina <- "#56A0D3"
+ncsu_red <- "#CC0000"
+muted <- "#6B7280"
+unc_bars <- c("#56a0d3", "#89BDE0", "#BBD9ED")
+
+fball_icon <- "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-football-college.png"
+logo_url <- \(id) paste0("https://a.espncdn.com/i/teamlogos/ncaa/500/", id, ".png")
+unc_logo <- logo_url(153)
+
+# Icon left, centered title + subtitle, icon right
+byc_header <- function(title, subtitle, left_img = fball_icon, right_img = fball_icon) {
+  glue::glue(
+    "<div style='display: flex; justify-content: space-between; align-items: center;'>
+        <div>
+         <img src='{left_img}' style='height: 40px; width: auto; vertical-align: middle;'>
+       </div>
+       <div style='flex-grow:1; margin-left: 12px; margin-right: 12px'>
+         <span style='display: block; font-weight: bold; text-align: center; font-size: 24px;'>{title}</span>
+         <span style='font-size: 12px; font-weight: normal; display: block; text-align: center; line-height: 1.6; text-transform: none;'>{subtitle}</span>
+       </div>
+       <div>
+         <img src='{right_img}' style='height: 40px; width: auto; vertical-align: middle;'>
+       </div>
+     </div>
+    <br>"
+  )
+}
+
+hr_note <- "<hr style='border: none; border-top: 1px solid #ccc; margin: 4px 0 8px 0;'>"
+hr_sign <- "<hr style='border: none; border-top: 1px solid #ccc; margin: 8px 0 8px 0;'>"
+
+# UNC games since 1988, from the CFBD API. Home = UNC home team, not neutral.
+unc <- readr::read_csv("unc_games_1988_2026.csv", show_col_types = FALSE)
+```
+
+### GT table: NC State has won 5 straight against Carolina
+
+```{r game-flow, warning=FALSE, message=FALSE}
+plays <- readr::read_csv("unc_ncstate_plays_2021_2025.csv", show_col_types = FALSE)
+meetings <- readr::read_csv("unc_ncstate_games_2021_2025.csv", show_col_types = FALSE)
+
+# Score after every regulation play, by elapsed seconds
+ev <- plays |>
+  dplyr::mutate(
+    unc = dplyr::if_else(offense == "North Carolina", offenseScore, defenseScore),
+    ncs = dplyr::if_else(offense == "North Carolina", defenseScore, offenseScore),
+    t = (period - 1) * 900 + (900 - (clock_min * 60 + clock_sec))
+  ) |>
+  dplyr::filter(period <= 4) |>
+  dplyr::select(season, t, unc, ncs)
+
+game_state <- \(unc, ncs) dplyr::case_when(unc > ncs ~ "Leading", unc < ncs ~ "Trailing", .default = "Tied")
+
+secs <- tidyr::expand_grid(season = unique(ev$season), s = 0:3599) |>
+  dplyr::left_join(
+    ev |> dplyr::arrange(season, t) |> dplyr::slice_tail(n = 1, by = c(season, t)),
+    by = dplyr::join_by(season, s == t)
+  ) |>
+  dplyr::arrange(season, s) |>
+  tidyr::fill(unc, ncs, .by = season) |>
+  dplyr::mutate(
+    dplyr::across(c(unc, ncs), \(x) tidyr::replace_na(x, 0)),
+    state = game_state(unc, ncs)
+  )
+
+# Each tile = the state that held for most of that minute
+mins <- secs |>
+  dplyr::mutate(minute = s %/% 60 + 1) |>
+  dplyr::count(season, minute, state) |>
+  dplyr::slice_max(n, n = 1, with_ties = FALSE, by = c(season, minute)) |>
+  dplyr::select(-n)
+
+# Minute 60 = score at the end of regulation (catches late lead changes and ties)
+end_reg <- ev |>
+  dplyr::arrange(season, t) |>
+  dplyr::slice_tail(n = 1, by = season) |>
+  dplyr::transmute(season, minute = 60, end_state = game_state(unc, ncs))
+mins <- mins |>
+  dplyr::left_join(end_reg, by = dplyr::join_by(season, minute)) |>
+  dplyr::mutate(state = dplyr::coalesce(end_state, state)) |>
+  dplyr::select(-end_state)
+
+# 2022 went to double overtime: one extra tile
+ot <- plays |>
+  dplyr::summarise(ot = max(period) > 4, .by = season) |>
+  dplyr::filter(ot) |>
+  dplyr::transmute(season, minute = 61, state = "Trailing")
+mins <- dplyr::bind_rows(mins, ot)
+
+cols <- c(Leading = carolina, Tied = "#D9D9DE", Trailing = ncsu_red)
+sq <- \(state, lab = state) glue::glue("<span style='display:inline-block;width:10px;height:10px;background:{cols[state]};vertical-align:middle;margin:0 3px 0 8px;'></span>{lab}")
+
+strip <- function(df) {
+  tiles <- purrr::map2_chr(df$minute, df$state, \(m, s) {
+    gap <- if (m %in% c(16, 31, 46)) 6 else if (m == 61) 8 else 1
+    glue::glue("<span style='display:inline-block;width:6px;height:26px;background:{cols[s]};margin-left:{gap}px;'></span>")
+  })
+  paste0("<div style='white-space:nowrap;line-height:0;'>", paste(tiles, collapse = ""), "</div>")
+}
+
+flow <- mins |>
+  dplyr::arrange(season, minute) |>
+  dplyr::summarise(
+    flow = strip(dplyr::pick(minute, state)),
+    led = sum(state == "Leading" & minute <= 60),
+    tied = sum(state == "Tied" & minute <= 60),
+    trailed = sum(state == "Trailing" & minute <= 60),
+    .by = season
+  ) |>
+  dplyr::left_join(
+    meetings |> dplyr::transmute(
+      season,
+      site = dplyr::if_else(homeTeam == "North Carolina", "Chapel Hill", "Raleigh"),
+      result = paste0("L, ", pmax(homePoints, awayPoints), "-", pmin(homePoints, awayPoints),
+                      dplyr::if_else(season == 2022, " (2OT)", ""))
+    ),
+    by = dplyr::join_by(season)
+  ) |>
+  dplyr::arrange(dplyr::desc(season)) |>
+  dplyr::select(season, site, result, flow, led, tied, trailed)
+
+tot <- flow |>
+  dplyr::summarise(season = NA_integer_, site = "", result = "5 losses", flow = "",
+                   dplyr::across(c(led, tied, trailed), sum))
+flow <- dplyr::bind_rows(flow, tot)
+
+logo <- \(id) glue::glue("<img src='{logo_url(id)}' style='height:30px;vertical-align:middle;'>")
+qspan <- \(lab, w) glue::glue("<span style='display:inline-block;width:{w}px;text-align:center;'>{lab}</span>")
+qhdr <- paste0(
+  "<div style='white-space:nowrap;'>", qspan("Q1", 105), qspan("Q2", 110), qspan("Q3", 110), qspan("Q4", 110),
+  "<span style='display:inline-block;width:14px;text-align:left;margin-left:2px;'>OT</span></div>"
+)
+
+flow_tbl <- flow |>
+  gt::gt(id = "flow") |>
+  gtUtils::gt_theme_scoreboard(accent = navy, density = "comfortable") |>
+  gt::tab_header(title = gt::html(byc_header(
+    "NC State has won 5 straight against Carolina",
+    paste0(
+      "NC State has led for ", tot$trailed, " of 300 minutes, or ", round(100 * tot$trailed / 300),
+      " percent of game time, in the last five meetings.<br>",
+      sq("Leading", "UNC leading"), sq("Tied"), sq("Trailing", "NC State leading")
+    )
+  ))) |>
+  gt::sub_missing(columns = season, missing_text = "Total") |>
+  gt::fmt(columns = flow, fns = \(x) purrr::map(x, gt::html)) |>
+  gt::cols_label(
+    season = "Year", site = "Location", result = "Result", flow = gt::html(qhdr),
+    led = gt::html(logo(153)), tied = "Tied", trailed = gt::html(logo(152))
+  ) |>
+  gt::cols_align("center", columns = c(led, tied, trailed)) |>
+  gt::cols_align("left", columns = c(season, site, result, flow)) |>
+  gt::tab_options(table.width = gt::px(960)) |>
+  gt::opt_css("#flow .gt_table { width: 960px !important; max-width: 960px !important; }") |>
+  gt::tab_spanner(label = "Minutes led", columns = c(led, tied, trailed)) |>
+  gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(columns = season)) |>
+  gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(rows = is.na(season))) |>
+  gt::tab_style(gt::cell_text(color = carolina, weight = "bold"), gt::cells_body(columns = led)) |>
+  gt::tab_style(gt::cell_text(color = ncsu_red, weight = "bold"), gt::cells_body(columns = trailed)) |>
+  gt::cols_width(
+    season ~ gt::px(70), site ~ gt::px(100), result ~ gt::px(120), flow ~ gt::px(475),
+    c(led, tied, trailed) ~ gt::px(65)
+  ) |>
+  gt::tab_source_note(gt::html(
+    hr_note,
+    "Minute 60 shows the score at the end of regulation. The 2022 double overtime is one extra tile. Data: CollegeFootballData API.",
+    hr_sign, "Table by Chris at Bless your chart"
+  )) |>
+  gtUtils::gt_border_grid(color = "black", weight = 1, include_labels = TRUE) |>
+  gtUtils::gt_border_bars_bottom(unc_bars)
+
+gtUtils::gt_save_crop(flow_tbl, file = "unc_ncstate_game_flow.png", whitespace = 40, bg = "white")
+
+flow_tbl
+```
+
+### GT table: UNC vs. in-state FBS foes
+
+```{r in-state, warning=FALSE, message=FALSE}
+foes <- tibble::tribble(
+  ~opp,            ~col,   ~id,
+  "Duke",          "duke", 150,
+  "NC State",      "ncst", 152,
+  "Wake Forest",   "wake", 154,
+  "East Carolina", "ecu",  151,
+  "App State",     "app",  2026,
+  "Charlotte",     "clt",  2429
+)
+stints <- tibble::tribble(
+  ~stint,            ~years,      ~first, ~last,
+  "Bill Belichick",  "2025-26",   2025,   2026,
+  "Mack Brown 2.0",  "2019-24",   2019,   2024,
+  "Larry Fedora",    "2012-18",   2012,   2018,
+  "Everett Withers", "2011",      2011,   2011,
+  "Butch Davis",     "2007-10",   2007,   2010,
+  "John Bunting",    "2001-06",   2001,   2006,
+  "Carl Torbush",    "1998-2000", 1998,   2000,
+  "Mack Brown 1.0",  "1988-97",   1988,   1997
+) |>
+  dplyr::mutate(order = dplyr::row_number() + 1L)
+
+# Torbush coached the 1997 Gator Bowl; Kitchens (2024 bowl, interim) is left out
+g <- unc |>
+  dplyr::filter(opp %in% foes$opp, !(season == 2024 & seasonType == "postseason")) |>
+  dplyr::mutate(cs = dplyr::if_else(season == 1997 & seasonType == "postseason", 1998, season)) |>
+  dplyr::inner_join(stints, by = dplyr::join_by(between(cs, first, last))) |>
+  dplyr::left_join(foes, by = dplyr::join_by(opp))
+
+fmt_total <- \(x) dplyr::if_else(x > 0, paste0("+", x), as.character(x))
+cell <- \(w, l, d, bold = FALSE) glue::glue(
+  "<div style='font-weight: {ifelse(bold, 'bold', 'normal')};'>{w}-{l}</div>",
+  "<div style='font-size: 0.8em; color: #6B7280;'>{fmt_total(d)}</div>"
+)
+agg <- \(d, ...) d |> dplyr::summarise(w = sum(win), l = sum(!win), d = sum(tp - op), ...)
+
+by_coach <- dplyr::bind_rows(
+  agg(g, .by = c(stint, years, order, col)),
+  agg(g, .by = c(stint, years, order)) |> dplyr::mutate(col = "total"),
+  agg(g, .by = col) |> dplyr::mutate(stint = "All", years = "1988-2026", order = 1L),
+  agg(g) |> dplyr::mutate(stint = "All", years = "1988-2026", order = 1L, col = "total")
+) |>
+  dplyr::mutate(val = cell(w, l, d, bold = col == "total" | stint == "All")) |>
+  dplyr::select(stint, years, order, col, val) |>
+  tidyr::pivot_wider(names_from = col, values_from = val) |>
+  dplyr::arrange(order) |>
+  dplyr::mutate(
+    coach = glue::glue("<div style='font-weight: bold;'>{stint}</div><div style='font-size: 0.8em; color: #6B7280;'>{years}</div>"),
+    is_bb = stint == "Bill Belichick",
+    is_all = stint == "All"
+  ) |>
+  dplyr::select(coach, total, dplyr::all_of(foes$col), is_bb, is_all)
+
+logo_lab <- \(id, name) gt::html(glue::glue("<img src='{logo_url(id)}' style='height: 34px;'><br>{name}"))
+labs <- c(
+  list(coach = "Coach", total = "Total"),
+  purrr::map2(foes$id, foes$opp, logo_lab) |> rlang::set_names(foes$col)
+)
+dash <- "<span style='color:#9CA3AF;'>&mdash;</span>"
+
+instate_tbl <- by_coach |>
+  gt::gt(id = "unc_instate") |>
+  gtUtils::gt_theme_savant() |>
+  gt::fmt(columns = -c(is_bb, is_all), fns = \(x) purrr::map(x, \(v) gt::html(if (is.na(v)) dash else v))) |>
+  gt::sub_missing(columns = dplyr::everything(), missing_text = gt::html(dash)) |>
+  gt::cols_hide(c(is_bb, is_all)) |>
+  gt::cols_label(.list = labs) |>
+  gt::cols_align("center", columns = -coach) |>
+  gt::cols_align("left", columns = coach) |>
+  gt::cols_width(coach ~ gt::px(165), dplyr::everything() ~ gt::px(92)) |>
+  gt::tab_header(title = gt::html(byc_header(
+    "UNC vs. in-state FBS foes",
+    "Record and total point differential since 1988, by head coach | Belichick: 2-3, 0-2 vs. NC State and Wake",
+    right_img = unc_logo
+  ))) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#BBD9ED", alpha = 0.5), gt::cell_text(color = navy)),
+    locations = gt::cells_body(rows = is_bb)
+  ) |>
+  gt::tab_style(style = gt::cell_fill(color = "#F3F4F6"), locations = gt::cells_body(rows = is_all)) |>
+  gtUtils::gt_border_grid(color = "black", weight = 1, include_labels = TRUE) |>
+  gt::tab_source_note(gt::html(
+    hr_note,
+    "Data: CollegeFootballData API. Withers was interim coach in 2011. 2026 through 11 games.",
+    hr_sign, "Table by Chris at Bless your chart"
+  )) |>
+  gtUtils::gt_border_bars_bottom(unc_bars)
+
+gtUtils::gt_save_crop(instate_tbl, file = "unc_coaches_in_state.png", whitespace = 40, bg = "white")
+
+instate_tbl
+```
+
+### GT table: Belichick's start in Chapel Hill
+
+```{r first-two, warning=FALSE, message=FALSE}
+fmt_diff <- \(x) {
+  x <- round(x, 1)
+  x[x == 0] <- 0
+  dplyr::if_else(x > 0, paste0("+", sprintf("%.1f", x)), sprintf("%.1f", x))
+}
+fmt_pct <- \(x) sub("^0", "", sprintf("%.3f", x))
+rec_cell <- \(w, l, d) glue::glue("<div>{w}-{l}</div><div style='font-size: 0.8em; color: #6B7280;'>{fmt_diff(d)} per game</div>")
+two_line <- \(a, b) glue::glue("<div style='font-weight: bold;'>{a}</div><div style='font-size: 0.8em; color: #6B7280;'>{b}</div>")
+# Light pink to dark green, anchored at .500
+pct_fill <- \(x) scales::gradient_n_pal(
+  c("#F4B6CF", "#FBE3EC", "#F7F7F7", "#A1D99B", "#1B7837"),
+  values = c(0, 0.3, 0.5, 0.65, 0.9)
+)(pmin(x, 0.9))
+
+summ <- \(d, ...) d |> dplyr::summarise(
+  w = sum(win), l = sum(!win), pct = mean(win), diff = mean(tp - op),
+  hw = sum(win[home]), hl = sum(!win[home]), hpct = mean(win[home]), hdiff = mean(tp[home] - op[home]),
+  ...
+)
+
+first_two <- tibble::tribble(
+  ~stint,            ~years,               ~first,
+  "Bill Belichick",  "2025-26",            2025,
+  "Mack Brown 2.0",  "2019-20",            2019,
+  "Larry Fedora",    "2012-13",            2012,
+  "Everett Withers", "2011 (one season)",  2011,
+  "Butch Davis",     "2007-08",            2007,
+  "John Bunting",    "2001-02",            2001,
+  "Carl Torbush",    "1997 bowl, 1998-99", 1998,
+  "Mack Brown 1.0",  "1988-89",            1988
+) |>
+  dplyr::mutate(order = dplyr::row_number(), last = dplyr::if_else(stint == "Everett Withers", 2011, first + 1))
+
+unc_first2 <- unc |>
+  dplyr::filter(opp_cls == "fbs", !(season == 2024 & seasonType == "postseason")) |>
+  dplyr::mutate(cs = dplyr::if_else(season == 1997 & seasonType == "postseason", 1998, season)) |>
+  dplyr::inner_join(first_two, by = dplyr::join_by(between(cs, first, last))) |>
+  summ(.by = c(stint, years, order)) |>
+  dplyr::arrange(order) |>
+  dplyr::mutate(label = two_line(stint, years), is_bb = stint == "Bill Belichick")
+
+# Withers had one season, so he moves to the source note
+ew <- unc_first2 |> dplyr::filter(stint == "Everett Withers")
+withers_note <- glue::glue("Everett Withers (interim, 2011) went {ew$w}-{ew$l} vs. FBS and {ew$hw}-{ew$hl} at home in his one season.")
+unc_first2 <- unc_first2 |> dplyr::filter(stint != "Everett Withers")
+
+first2_tbl <- unc_first2 |>
+  dplyr::transmute(label, fbs = rec_cell(w, l, diff), pct, home = rec_cell(hw, hl, hdiff), hpct, is_bb) |>
+  gt::gt(id = "unc_first2") |>
+  gtUtils::gt_theme_scoreboard(accent = navy, density = "comfortable") |>
+  gt::fmt(columns = c(label, fbs, home), fns = \(x) purrr::map(x, gt::html)) |>
+  gt::fmt(columns = c(pct, hpct), fns = fmt_pct) |>
+  gt::cols_hide(is_bb) |>
+  gt::cols_label(label = "Coach", fbs = "vs. FBS", pct = "Win %", home = "Home vs. FBS", hpct = "Home win %") |>
+  gt::cols_align("center", columns = -label) |>
+  gt::cols_align("left", columns = label) |>
+  gt::cols_width(label ~ gt::px(190), c(fbs, home) ~ gt::px(120), c(pct, hpct) ~ gt::px(95)) |>
+  gt::tab_header(title = gt::html(byc_header(
+    "Belichick's start in Chapel Hill",
+    "First two seasons vs. FBS opponents | Belichick: 7-14, 1-8 at home | Only Mack Brown 1.0 was worse",
+    right_img = unc_logo
+  ))) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#BBD9ED"), gt::cell_text(color = navy)),
+    locations = gt::cells_body(columns = c(label, fbs, home), rows = is_bb)
+  ) |>
+  gt::tab_style(style = gt::cell_text(weight = "bold", size = gt::px(16)), locations = gt::cells_body(columns = c(pct, hpct))) |>
+  gt::data_color(columns = c(pct, hpct), fn = pct_fill, alpha = 0.9) |>
+  gtUtils::gt_border_grid(color = "black", weight = 1, include_labels = TRUE) |>
+  gt::tab_source_note(gt::html(
+    hr_note,
+    glue::glue(
+      "Data: CollegeFootballData API. FBS opponents only; neutral sites count in overall, not home. ",
+      "Torbush credited with the 1997 Gator Bowl; Kitchens (2024 bowl) excluded. 2026 through 11 games.<br>{withers_note}"
+    ),
+    hr_sign, "Table by Chris at Bless your chart"
+  )) |>
+  gtUtils::gt_border_bars_bottom(unc_bars)
+
+gtUtils::gt_save_crop(first2_tbl, file = "unc_coaches_first_two.png", whitespace = 40, bg = "white")
+
+first2_tbl
+```
+
+### GT table: Conferences don't play each other, teams do
+
+```{r conf-vs-conf, warning=FALSE, message=FALSE}
+p_confs <- c(SEC = "SEC", ACC = "ACC", B10 = "Big Ten", B12 = "Big 12", BE = "Big East", P12 = "Pac-12")
+green <- "#1a7f3c"
+red <- "#B22222"
+gray <- "#6B7280"
+
+# Barttorvik's 2026-27 super schedule, power-league games only, as of Nov 26, 2026
+# (scores blank = still to play; n_ot from box-score minutes, +25 per OT)
+games <- readr::read_csv("hoops_p6_games_2027.csv", show_col_types = FALSE)
+teams <- readr::read_csv("hoops_p6_teams_2027.csv", show_col_types = FALSE) |>
+  dplyr::mutate(logo = logo_url(id))
+logo_of <- setNames(teams$logo, teams$team)
+n_teams <- table(teams$conf)
+
+# Both perspectives: every game appears once in each league's row
+long <- dplyr::bind_rows(
+  games |> dplyr::transmute(date, conf = c1, opp_conf = c2, team = t1, opp = t2,
+                            pts = s1, opp_pts = s2, n_ot, loc = dplyr::if_else(neutral, "N", "A")),
+  games |> dplyr::transmute(date, conf = c2, opp_conf = c1, team = t2, opp = t1,
+                            pts = s2, opp_pts = s1, n_ot, loc = dplyr::if_else(neutral, "N", "H"))
+) |>
+  dplyr::mutate(played = !is.na(pts), win = pts > opp_pts) |>
+  dplyr::arrange(date)
+
+played <- long |> dplyr::filter(played)
+fmt_day <- \(d) paste0(format(d, "%b "), as.integer(format(d, "%d")), format(d, ", %Y"))
+thru <- fmt_day(max(played$date))
+
+rec <- \(w, l) glue::glue("{w}-{l}")
+img <- \(team, h = 22) glue::glue("<img src='{logo_of[team]}' style='height:{h}px; width:{h}px; object-fit:contain; vertical-align:middle;'>")
+
+game_line <- function(team, opp, pts, opp_pts, win, n_ot) {
+  col <- if (win) green else red
+  ot <- if (isTRUE(n_ot > 0)) {
+    glue::glue("<sup style='font-size:10px; color:{gray}; font-weight:bold; margin-left:1px;'>{if (n_ot > 1) n_ot else ''}OT</sup>")
+  } else ""
+  glue::glue(
+    "<div style='display:flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; line-height:28px;'>",
+    "{img(team)}<span style='color:{col}; font-weight:bold; font-size:16px; font-variant-numeric:tabular-nums;'>{pts}-{opp_pts}{ot}</span>{img(opp)}</div>"
+  )
+}
+
+cross_cell <- function(cf, oc) {
+  g <- played |> dplyr::filter(conf == cf, opp_conf == oc) |> dplyr::arrange(dplyr::desc(win), date)
+  left <- long |> dplyr::filter(conf == cf, opp_conf == oc, !played) |> nrow()
+  if (nrow(g) == 0 && left == 0) {
+    return("<div style='color:#9CA3AF; font-style:italic; text-align:center;'>No games</div>")
+  }
+  w <- sum(g$win)
+  l <- sum(!g$win)
+  head_col <- dplyr::case_when(w > l ~ green, w < l ~ red, TRUE ~ "#333333")
+  lines <- purrr::pmap_chr(g |> dplyr::select(team, opp, pts, opp_pts, win, n_ot), game_line)
+  ncol <- if (length(lines) > 6) 2 else 1
+  left_txt <- if (left > 0) {
+    glue::glue("<div style='border-top:1px dashed #ccc; margin-top:6px; padding-top:4px; font-size:12px; color:{gray}; text-align:center; letter-spacing:0.5px;'>{left} STILL TO PLAY</div>")
+  } else ""
+  glue::glue(
+    "<div style='text-align:center;'>",
+    "<div style='font-size:30px; font-weight:bold; color:{head_col}; line-height:1.1;'>{rec(w, l)}</div>",
+    "<div style='font-size:12px; color:{gray}; letter-spacing:1px; margin-bottom:4px;'>{dplyr::n_distinct(g$team)} OF {n_teams[[cf]]} TEAMS</div>",
+    "<div style='display:grid; grid-template-columns:repeat({ncol}, auto); justify-content:center; column-gap:12px;'>{paste(lines, collapse = '')}</div>",
+    "{left_txt}</div>"
+  )
+}
+
+diag_cell <- function(cf) {
+  by_team <- played |>
+    dplyr::filter(conf == cf) |>
+    dplyr::summarise(w = sum(win), l = sum(!win), .by = team) |>
+    dplyr::mutate(r = rec(w, l), pct = w / (w + l)) |>
+    dplyr::arrange(dplyr::desc(w), l, team)
+  # Most wins first, then fewest losses
+  groups <- by_team |>
+    dplyr::summarise(teams = paste(sort(team), collapse = ", "), pct = dplyr::first(pct),
+                     w = dplyr::first(w), l = dplyr::first(l), .by = r) |>
+    dplyr::arrange(dplyr::desc(w), l) |>
+    dplyr::mutate(col = dplyr::case_when(pct > 0.5 ~ green, pct < 0.5 ~ red, TRUE ~ "#333333"))
+  group_html <- glue::glue_data(
+    groups,
+    "<div style='margin-bottom:6px;'><span style='color:{col}; font-weight:bold;'>{r}</span> {teams}</div>"
+  )
+  none <- setdiff(teams$team[teams$conf == cf], by_team$team)
+  none_html <- if (length(none) > 0) {
+    glue::glue("<div style='border-top:1px dashed #ccc; margin-top:8px; padding-top:6px; color:#9CA3AF;'><b>None played:</b> {paste(sort(none), collapse = ', ')}</div>")
+  } else ""
+  glue::glue(
+    "<div style='font-size:14px; line-height:1.35; text-align:left;'>",
+    "<div style='font-size:12px; color:{gray}; letter-spacing:1px; text-align:center; margin-bottom:4px;'>RECORDS BY TEAM</div>",
+    "{paste(group_html, collapse = '')}{none_html}</div>"
+  )
+}
+
+label_cell <- function(cf) {
+  g <- played |> dplyr::filter(conf == cf)
+  w <- sum(g$win)
+  l <- sum(!g$win)
+  head_col <- dplyr::case_when(w > l ~ green, w < l ~ red, TRUE ~ "#333333")
+  split <- \(x) { s <- g |> dplyr::filter(loc == x); rec(sum(s$win), sum(!s$win)) }
+  glue::glue(
+    "<div style='text-align:center;'>",
+    "<div style='font-size:28px; font-weight:bold;'>{p_confs[[cf]]}</div>",
+    "<div style='font-size:34px; font-weight:bold; color:{head_col};'>{rec(w, l)}</div>",
+    "<div style='font-size:14px; margin:6px 0;'>from <b>{dplyr::n_distinct(g$team)}</b> of <b>{n_teams[[cf]]}</b> teams</div>",
+    "<table style='margin:0 auto; font-size:14px; color:{gray};'>",
+    "<tr><td style='padding:1px 14px 1px 0; border:none;'>Home</td><td style='border:none; color:#333; font-weight:bold;'>{split('H')}</td></tr>",
+    "<tr><td style='padding:1px 14px 1px 0; border:none;'>Away</td><td style='border:none; color:#333; font-weight:bold;'>{split('A')}</td></tr>",
+    "<tr><td style='padding:1px 14px 1px 0; border:none;'>Neutral</td><td style='border:none; color:#333; font-weight:bold;'>{split('N')}</td></tr>",
+    "</table></div>"
+  )
+}
+
+cfs <- names(p_confs)
+grid <- purrr::map(cfs, \(cf) {
+  cells <- purrr::map_chr(cfs, \(oc) if (oc == cf) diag_cell(cf) else cross_cell(cf, oc))
+  tibble::tibble(conf = label_cell(cf), !!!setNames(as.list(cells), paste0("vs_", cfs)))
+}) |>
+  purrr::list_rbind()
+
+bball_icon <- "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-basketball.png"
+n_games <- nrow(played) / 2
+n_left <- sum(!long$played) / 2
+header <- glue::glue(
+  "<div style='display: flex; justify-content: space-between; align-items: center;'>
+     <div><img src='{bball_icon}' style='height: 48px; width: auto; vertical-align: middle;'></div>
+     <div style='flex-grow:1; margin-left: 12px; margin-right: 12px'>
+       <span style='display: block; font-weight: bold; text-align: center; font-size: 34px; text-transform: none;'>Conferences don't play each other, <i>teams</i> do</span>
+       <span style='font-size: 15px; font-weight: normal; display: block; text-align: center; line-height: 1.6; text-transform: none;'>2026-27 men's college basketball games between the six power leagues | {n_games} played through {thru}, {n_left} still on the schedule<br>An overall record can come from a handful of teams and skip a whole league. The shaded diagonal shows each team's own record.</span>
+     </div>
+     <div><img src='{bball_icon}' style='height: 48px; width: auto; vertical-align: middle;'></div>
+   </div>"
+)
+
+col_labels <- c(conf = "Conference", setNames(paste("vs", p_confs), paste0("vs_", cfs)))
+
+cvc_tbl <- grid |>
+  gt::gt(id = "cvc") |>
+  gtUtils::gt_theme_savant() |>
+  gt::opt_row_striping(row_striping = FALSE) |>
+  gt::fmt(columns = dplyr::everything(), fns = \(x) purrr::map(x, gt::html)) |>
+  gt::cols_label(!!!col_labels) |>
+  gt::cols_width(conf ~ gt::px(210), dplyr::starts_with("vs_") ~ gt::px(255)) |>
+  gt::cols_align("center", columns = dplyr::everything()) |>
+  gt::tab_header(title = gt::html(header)) |>
+  gt::tab_style(
+    style = gt::cell_text(weight = "bold", size = gt::px(18), color = "#333333"),
+    locations = gt::cells_column_labels()
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill("#F7F8FA"), gt::cell_text(v_align = "middle")),
+    locations = gt::cells_body(columns = conf)
+  ) |>
+  gt::tab_style(
+    style = gt::cell_text(v_align = "top"),
+    locations = gt::cells_body(columns = dplyr::starts_with("vs_"))
+  )
+
+# Shade each league vs itself
+for (i in seq_along(cfs)) {
+  cvc_tbl <- cvc_tbl |>
+    gt::tab_style(gt::cell_fill("#ECEEF1"), gt::cells_body(columns = paste0("vs_", cfs[i]), rows = i))
+}
+
+cvc_tbl <- cvc_tbl |>
+  gt::opt_css("
+    #cvc .gt_table { border: none !important; }
+    #cvc .gt_col_heading, #cvc .gt_row { border: 2px solid #111 !important; padding: 8px 8px !important; }
+    #cvc .gt_col_heading { text-transform: none !important; }
+    #cvc .gt_heading { border: none !important; }
+    #cvc .gt_title { padding-bottom: 14px !important; }
+    #cvc .gt_sourcenotes { border: none !important; }
+    #cvc .gt_sourcenote { font-size: 14px !important; line-height: 1.5 !important; padding: 14px 4px 6px 4px !important; }
+  ") |>
+  gt::tab_source_note(gt::html(
+    "data via barttorvik.com<hr style='border: none; border-top: 1px solid #ccc; margin: 6px 0;'>",
+    "Each game appears twice, once in each league's row (SEC vs ACC mirrors ACC vs SEC). Row team listed first; score color is the row team's result.<br>",
+    "<b>X of Y teams</b> = how many of the league's teams have played a finished game in that pairing. <b>OT</b> marks overtime games. Gonzaga counts as Pac-12. Regular season only.",
+    "<hr style='border: none; border-top: 1px solid #ccc; margin: 6px 0;'>",
+    "Table by Chris at Bless your Chart | Updated Nov 27, 2026"
+  )) |>
+  gtUtils::gt_border_bars_bottom(c("#4B5563", "#9CA3AF", "#D1D5DB"))
+
+# gt_save_crop() can't widen the viewport, so shoot wide and crop the same way
+tmp <- tempfile(fileext = ".png")
+gt::gtsave(cvc_tbl, tmp, vwidth = 1900, zoom = 2, expand = 5)
+magick::image_read(tmp) |>
+  magick::image_trim() |>
+  magick::image_border("white", "40x40") |>
+  magick::image_write("conf_vs_conf_2027.png")
+
+cvc_tbl
+```
