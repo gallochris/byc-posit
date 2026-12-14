@@ -11,7 +11,10 @@
   },
   "quarto": {
     "version": "1.8.27",
-    "engines": ["knitr", "markdown"]
+    "engines": [
+      "knitr",
+      "markdown"
+    ]
   },
   "packages": {
     "AsioHeaders": {
@@ -681,38 +684,6 @@
         "Repository": "CRAN",
         "Date/Publication": "2025-04-03 14:20:02 UTC",
         "Built": "R 4.3.3; ; 2025-04-04 15:12:00 UTC; unix"
-      }
-    },
-    "bigballR": {
-      "Source": "github",
-      "Repository": null,
-      "description": {
-        "Package": "bigballR",
-        "Type": "Package",
-        "Title": "NCAA Basketball Data Analysis Functionality",
-        "Version": "0.1.0",
-        "Author": "Jake Flancer",
-        "Maintainer": "Jake Flancer <jflancer@wharton.upenn.edu>",
-        "Description": "This package gives users the ability to work with NCAA Basketball data in a clean and detailed manner.\n    The functions included can retrieve and manipulate NCAA play-by-play data, giving users a variety of ways to find insights\n    about their favorite players and teams. An especially important feature is the ability to report who is on the court\n    at each event in the play-by-play, opening up many possible areas of analysis.",
-        "License": "MIT + file LICENSE",
-        "Encoding": "UTF-8",
-        "Depends": "R (>= 3.5.0)",
-        "LazyData": "true",
-        "Imports": "dplyr, XML, stringr, magrittr, ggplot2, igraph, ggraph,\ngtools, rvest",
-        "RoxygenNote": "7.3.2",
-        "RemoteType": "github",
-        "RemoteHost": "api.github.com",
-        "RemoteRepo": "bigballR",
-        "RemoteUsername": "jflancer",
-        "RemoteRef": "HEAD",
-        "RemoteSha": "7bb8a593f48a39bdce946eece8406da44e095bf1",
-        "GithubRepo": "bigballR",
-        "GithubUsername": "jflancer",
-        "GithubRef": "HEAD",
-        "GithubSHA1": "7bb8a593f48a39bdce946eece8406da44e095bf1",
-        "NeedsCompilation": "no",
-        "Packaged": "2025-11-08 13:31:53 UTC; gallochris",
-        "Built": "R 4.3.2; ; 2025-11-08 13:31:53 UTC; unix"
       }
     },
     "bit": {
