@@ -381,7 +381,7 @@ tbl_data <- seasons |>
         .default = ""
       )
     ),
-    days_cell = glue::glue("<span style='font-weight:700; font-size:1.25em;'>{days}</span>"),
+    days_cell = glue::glue("<span style='font-weight:700; font-size:1.25em;'>{days}</span>{sub_line(paste(fmt_day(first_game), '–', fmt_day(title_game)))}"),
     layoff_cell = glue::glue(
       "<div style='font-weight:700; font-size:1.25em; color:{dplyr::if_else(layoff >= 30, post_color, ink)};'>{layoff}</div>",
       "{sub_line(layoff_team)}"
@@ -443,13 +443,13 @@ eras_tbl <- tbl_data |>
   gt::cols_align("center", columns = c(teams_cell, bowls_cell, days_cell, layoff_cell)) |>
   gt::cols_align("left", columns = c(season_cell, timeline, title_cell)) |>
   gt::cols_width(
-    season_cell ~ gt::px(130),
-    teams_cell ~ gt::px(160),
+    season_cell ~ gt::px(115),
+    teams_cell ~ gt::px(145),
     bowls_cell ~ gt::px(120),
-    days_cell ~ gt::px(70),
-    layoff_cell ~ gt::px(100),
+    days_cell ~ gt::px(120),
+    layoff_cell ~ gt::px(95),
     timeline ~ gt::px(bar_w + 20),
-    title_cell ~ gt::px(220)
+    title_cell ~ gt::px(205)
   ) |>
   gt::tab_options(table.width = gt::px(1150), data_row.padding = gt::px(8)) |>
   gt::tab_source_note(gt::html(source_note)) |>

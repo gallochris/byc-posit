@@ -552,7 +552,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>        <span class="at">.default =</span> <span class="st">""</span></span>
 <span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a>      )</span>
 <span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>    <span class="at">days_cell =</span> glue<span class="sc">::</span><span class="fu">glue</span>(<span class="st">"&lt;span style='font-weight:700; font-size:1.25em;'&gt;{days}&lt;/span&gt;"</span>),</span>
+<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>    <span class="at">days_cell =</span> glue<span class="sc">::</span><span class="fu">glue</span>(<span class="st">"&lt;span style='font-weight:700; font-size:1.25em;'&gt;{days}&lt;/span&gt;{sub_line(paste(fmt_day(first_game), '–', fmt_day(title_game)))}"</span>),</span>
 <span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>    <span class="at">layoff_cell =</span> glue<span class="sc">::</span><span class="fu">glue</span>(</span>
 <span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;div style='font-weight:700; font-size:1.25em; color:{dplyr::if_else(layoff &gt;= 30, post_color, ink)};'&gt;{layoff}&lt;/div&gt;"</span>,</span>
 <span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a>      <span class="st">"{sub_line(layoff_team)}"</span></span>
@@ -614,13 +614,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="st">"center"</span>, <span class="at">columns =</span> <span class="fu">c</span>(teams_cell, bowls_cell, days_cell, layoff_cell)) <span class="sc">|&gt;</span></span>
 <span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="st">"left"</span>, <span class="at">columns =</span> <span class="fu">c</span>(season_cell, timeline, title_cell)) <span class="sc">|&gt;</span></span>
 <span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_width</span>(</span>
-<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>    season_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">130</span>),</span>
-<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>    teams_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">160</span>),</span>
+<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>    season_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">115</span>),</span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>    teams_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">145</span>),</span>
 <span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>    bowls_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">120</span>),</span>
-<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>    days_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">70</span>),</span>
-<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>    layoff_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">100</span>),</span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>    days_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">120</span>),</span>
+<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>    layoff_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">95</span>),</span>
 <span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>    timeline <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(bar_w <span class="sc">+</span> <span class="dv">20</span>),</span>
-<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a>    title_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">220</span>)</span>
+<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a>    title_cell <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">205</span>)</span>
 <span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">tab_options</span>(<span class="at">table.width =</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">1150</span>), <span class="at">data_row.padding =</span> gt<span class="sc">::</span><span class="fu">px</span>(<span class="dv">8</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">tab_source_note</span>(gt<span class="sc">::</span><span class="fu">html</span>(source_note)) <span class="sc">|&gt;</span></span>
@@ -1174,7 +1174,10 @@ layoff</th>
 <div style="font-size:0.82em; color:#555555; white-space:nowrap;">
 36 bowls + 11 CFP
 </div></td>
-<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111; background-color: rgba(45,106,79,0.18)"><span style="font-weight:700; font-size:1.25em;">149</span></td>
+<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111; background-color: rgba(45,106,79,0.18)"><span style="font-weight:700; font-size:1.25em;">149</span>
+<div style="font-size:0.82em; color:#555555; white-space:nowrap;">
+Aug 29 – Jan 25
+</div></td>
 <td class="gt_row gt_center" headers="layoff_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111; background-color: rgba(45,106,79,0.18)"><div style="font-weight:700; font-size:1.25em; color:#E4572E;">
 34
 </div>
@@ -1254,7 +1257,10 @@ Las Vegas
 <div style="font-size:0.82em; color:#555555; white-space:nowrap;">
 38 bowls + 3 CFP
 </div></td>
-<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111"><span style="font-weight:700; font-size:1.25em;">136</span></td>
+<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111"><span style="font-weight:700; font-size:1.25em;">136</span>
+<div style="font-size:0.82em; color:#555555; white-space:nowrap;">
+Aug 26 – Jan 9
+</div></td>
 <td class="gt_row gt_center" headers="layoff_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111"><div style="font-weight:700; font-size:1.25em; color:#E4572E;">
 35
 </div>
@@ -1327,7 +1333,10 @@ BCS
 <div style="font-size:0.82em; color:#555555; white-space:nowrap;">
 64 teams (54%)
 </div></td>
-<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111"><span style="font-weight:700; font-size:1.25em;">130</span></td>
+<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111"><span style="font-weight:700; font-size:1.25em;">130</span>
+<div style="font-size:0.82em; color:#555555; white-space:nowrap;">
+Aug 31 – Jan 8
+</div></td>
 <td class="gt_row gt_center" headers="layoff_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #111111"><div style="font-weight:700; font-size:1.25em; color:#E4572E;">
 51
 </div>
@@ -1397,7 +1406,10 @@ Bowl Alliance
 <div style="font-size:0.82em; color:#555555; white-space:nowrap;">
 36 teams (32%)
 </div></td>
-<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px"><span style="font-weight:700; font-size:1.25em;">131</span></td>
+<td class="gt_row gt_center" headers="days_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px"><span style="font-weight:700; font-size:1.25em;">131</span>
+<div style="font-size:0.82em; color:#555555; white-space:nowrap;">
+Aug 24 – Jan 2
+</div></td>
 <td class="gt_row gt_center" headers="layoff_cell" style="color: #111111; font-family: 'News Cycle'; font-size: 14px"><div style="font-weight:700; font-size:1.25em; color:#E4572E;">
 33
 </div>
