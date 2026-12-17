@@ -376,8 +376,8 @@ tbl_data <- seasons |>
     bowls_cell = paste0(
       stacked_cell(bowl_games, glue::glue("{bowl_teams} teams ({scales::percent(bowl_teams / teams, accuracy = 1)})")),
       dplyr::case_when(
-        season == 2026L ~ sub_line("36 + 11 CFP"),
-        season == 2016L ~ sub_line("39 + 2 CFP"),
+        season == 2026L ~ sub_line("36 bowls + 11 CFP"),
+        season == 2016L ~ sub_line("38 bowls + 3 CFP"),
         .default = ""
       )
     ),
@@ -402,7 +402,7 @@ title_html <- glue::glue(
   "<div style='font-size:15px; font-weight:500; color:#444444; margin-top:6px; line-height:1.45;'>",
   "Days from the first FBS game to the national title game, every 10 years. ",
   "<b>{then$days}</b> in {season_label(then$season)}, <b>{now$days}</b> in {season_label(now$season)}.<br>",
-  "Bowls went from <b>{then$bowl_games}</b> to <b>{now$bowl_games}</b> and the title chase from 2 teams to 12, but the layoffs didn't shrink.",
+  "Postseason games went from <b>{then$bowl_games}</b> to <b>{now$bowl_games}</b> and the title chase from 2 teams to 12, but the layoffs didn't shrink.",
   "</div></div>",
   "<div style='width:80px; text-align:right;'><img src='{cfp_logo}' style='height:64px;'></div></div>"
 )
@@ -422,7 +422,7 @@ source_note <- glue::glue(
   "{legend}<hr>",
   "Days count from the season's first FBS game to the title game. The longest layoff is the most time any title contender went between games: ",
   "the two title-game teams in 1996-97 and 2006-07, and every playoff team since. The 1996-97 title game was the Sugar Bowl, under the Bowl Alliance. ",
-  "Bowl games include every FBS postseason game, including CFP games and the title game, with the number of FBS teams that played in one.<hr>",
+  "Postseason games count every FBS bowl and CFP game, including first-round campus games and the title game, with the number of FBS teams that played in one.<hr>",
   "Data: CollegeFootballData, CFP | Table by Chris at Bless your chart"
 )
 
@@ -433,7 +433,7 @@ eras_tbl <- tbl_data |>
   gt::cols_label(
     season_cell = "Season",
     teams_cell = "FBS teams",
-    bowls_cell = gt::html("Bowl<br>games"),
+    bowls_cell = gt::html("Postseason<br>games"),
     days_cell = "Days",
     layoff_cell = gt::html("Longest<br>layoff"),
     timeline = gt::html(timeline_header),
