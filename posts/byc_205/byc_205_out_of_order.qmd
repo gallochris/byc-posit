@@ -423,7 +423,7 @@ source_note <- glue::glue(
   "Days count from the season's first FBS game to the title game. The longest layoff is the most time any title contender went between games: ",
   "the two title-game teams in 1996-97 and 2006-07, and every playoff team since. The 1996-97 title game was the Sugar Bowl, under the Bowl Alliance. ",
   "Postseason games count every FBS bowl and CFP game, including first-round campus games and the title game, with the number of FBS teams that played in one.<hr>",
-  "Data: CollegeFootballData, CFP | Table by Chris at Bless your chart"
+  "data via collegefootballdata.com | Table by Chris at Bless your Chart"
 )
 
 eras_tbl <- tbl_data |>
