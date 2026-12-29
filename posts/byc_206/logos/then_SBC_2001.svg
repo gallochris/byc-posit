@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="219.68512"
+   height="140.13025"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.48.4 r9939"
+   sodipodi:docname="TheMcGrawHillCompanies.svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="2"
+     inkscape:cx="185.03342"
+     inkscape:cy="89.239516"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1366"
+     inkscape:window-height="706"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(2.8426125,-918.7972)">
+    <g
+       id="g10"
+       transform="matrix(1.25,0,0,-1.25,-13.4725,1109.3347)">
+      <g
+         id="g12"
+         transform="scale(0.1,0.1)">
+        <path
+           style="fill:#287ac8;fill-opacity:1;fill-rule:evenodd;stroke:none"
+           id="path16"
+           inkscape:connector-curvature="0"
+           d="m 1028.46,1247.73 c 42.65,111 169.28,276.57 432.47,276.57 233.03,0 381.59,-182.09 381.59,-361.46 0,-202.93 -116.97,-343.852 -167.9,-399.789 l -6.45,8.933 c 44.97,53.942 148.44,185.379 148.44,374.126 0,179.54 -154.09,332.75 -353.06,332.75 -229.65,0 -351.93,-166.61 -399.13,-281.18 l -35.96,50.05 z M 861.941,731.66 C 814.742,617.059 693.719,448.691 464.094,448.691 c -198.926,0 -352.977,153.231 -352.977,332.856 0,188.625 103.379,320.083 148.281,374.023 l -6.492,8.96 C 201.93,1108.69 85.0391,967.562 85.0391,764.691 c 0,-179.285 148.6369,-361.433 381.7579,-361.433 263.183,0 390.215,168.097 432.324,276.496 l -37.18,51.906 z m -313.125,294.03 -66.707,-174.155 -36.918,50.492 -172.511,0 c -7.512,-18.664 -10.825,-35.457 -10.7,-50.492 0.645,-70.711 102.422,-103.64 182.852,-103.64 139.957,0 234.504,56.425 234.504,172.726 0,59.711 -59.594,93.669 -130.52,105.069 z m 21.442,148.92 c -118.492,0 -239.031,-33.61 -239.031,-156.4 0,-58.98 70.109,-97.905 115.566,-106.983 l 67.227,175.813 37.136,-51.37 167.66,0 c 7.055,17.7 11.325,32.89 11.325,47.9 0,61.68 -77.829,91.04 -159.883,91.04 z m 498.412,-199.794 0,-5.148 c 49.98,-10.32 84.1,-56.039 84.1,-83.918 0,-87.926 -80.34,-125.73 -186.063,-125.73 l -280.641,0 162.207,405.37 233.197,0 c 85.73,0 121.41,-36.68 121.41,-84.08 0,-59.04 -65.23,-99.572 -134.21,-106.494 z m -52.42,57.514 -38.117,52.63 -70.067,-183.296 38.118,-52.133 70.066,182.799 z m 451.71,-44.185 176.68,0 c 10.44,27.945 13.93,51.515 13.93,74.265 0,62.15 -42.51,116.71 -159.16,114.62 l -0.04,0.11 c -186.14,0 -293.74,-146.6 -293.74,-293.956 0,-65.336 41.6,-140.219 151.91,-140.258 l 0.06,-0.145 c 158.7,-0.156 223.58,68.09 271.49,198.989 l -178.87,0 -34.51,-90.196 -37.46,53.258 69.36,182.208 38.09,-52.73 -17.74,-46.165" />
+      </g>
+    </g>
+  </g>
+</svg>
