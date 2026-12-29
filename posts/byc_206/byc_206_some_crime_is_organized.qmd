@@ -1,0 +1,606 @@
+---
+title: "206: Some crime is organized"
+date: "2026-12-29"
+categories:
+  - ggplot2
+  - gt
+  - gtUtils
+format:
+  html:
+    code-fold: true
+    code-summary: "Code"
+editor: visual
+---
+
+### Plot: Carolina football and basketball win percentage since 1986
+
+```{r two-sports, warning=FALSE, message=FALSE}
+# UNC is down in both sports: basketball by decade, football's losing streaks.
+# Football is placed by its fall year, basketball by the year its season ended.
+
+red <- "#C0392B"
+streak_fill <- "#FBE4E0"
+muted <- "#6B7280"
+bb_col <- "#D96A25"
+icon_url <- "https://a.espncdn.com/redesign/assets/img/icons/ESPN-icon-"
+
+seasons <- readr::read_csv("unc_two_sports_rolling.csv", show_col_types = FALSE) |>
+  dplyr::select(sport, year, w, g) |>
+  dplyr::mutate(pct = w / g)
+fmt <- \(x) stringr::str_sub(sprintf("%.3f", x), 2)
+
+decades <- seasons |>
+  dplyr::filter(sport == "Basketball") |>
+  dplyr::mutate(decade = year %/% 10 * 10) |>
+  dplyr::summarise(pct = sum(w) / sum(g), from = min(year) - 0.45, to = max(year) + 0.45, .by = decade) |>
+  dplyr::mutate(
+    now = decade == 2020,
+    label = stringr::str_c(decade, "s  ", fmt(pct))
+  )
+
+streaks <- seasons |>
+  dplyr::filter(sport == "Football") |>
+  dplyr::arrange(year) |>
+  dplyr::mutate(run = dplyr::consecutive_id(pct < 0.5)) |>
+  dplyr::filter(pct < 0.5) |>
+  dplyr::mutate(n = dplyr::n(), .by = run) |>
+  dplyr::filter(n >= 3)
+boxes <- streaks |>
+  dplyr::summarise(from = min(year) - 0.6, to = max(year) + 0.6, top = max(pct) + 0.085,
+    bottom = min(pct) - 0.125, label = stringr::str_c(min(year), "-", stringr::str_sub(max(year), 3, 4)),
+    now = max(year) == 2026, .by = run)
+stopifnot(which.min(decades$pct) == which(decades$now), nrow(boxes) == 3)
+
+heads <- c(
+  Basketball = glue::glue("<b>Basketball:</b> <b style='color:{bb_col}'>{fmt(decades$pct[decades$now])} this decade</b>, its lowest since the 1950s"),
+  Football = glue::glue("<b>Football:</b> <b style='color:{red}'>three straight losing seasons</b> for the first time since 2005-07")
+)
+panel <- \(d, s) dplyr::mutate(d, sport = factor(s, levels = c("Football", "Basketball")))
+seasons <- dplyr::mutate(seasons, sport = factor(sport, levels = c("Football", "Basketball")),
+  focus = (sport == "Basketball" & year >= 2020) | (sport == "Football" & year %in% streaks$year))
+decades <- dplyr::filter(decades, decade >= 1990) |> panel("Basketball") # 1980s are partial
+boxes <- panel(boxes, "Football")
+streaks <- panel(streaks, "Football") |>
+  dplyr::mutate(rec = stringr::str_c(w, "-", g - w))
+
+icon <- function(url, size, alpha = 1) {
+  m <- as.raster(magick::image_scale(magick::image_read(url), "160"))
+  if (alpha < 1) m[] <- scales::alpha(m, alpha * strtoi(substr(m, 8, 9), 16L) / 255)
+  grid::rasterGrob(m, width = grid::unit(size, "in"), height = grid::unit(size, "in"))
+}
+urls <- c(Basketball = "basketball.png", Football = "football-college.png")
+grobs <- purrr::map(urls, \(u) list(
+  `TRUE` = icon(paste0(icon_url, u), 0.27), `FALSE` = icon(paste0(icon_url, u), 0.21, 0.3)
+))
+balls <- purrr::pmap(seasons, \(sport, year, pct, focus, ...) {
+  layer <- ggplot2::annotation_custom(grobs[[as.character(sport)]][[as.character(focus)]],
+    xmin = year, xmax = year, ymin = pct, ymax = pct)
+  layer$data <- data.frame(sport = sport) # keep the ball in its own panel
+  layer
+})
+
+# NCAA titles: a trophy above the ball
+cup <- magick::image_read("https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c6.svg", density = 400) |>
+  magick::image_transparent("white") |>
+  magick::image_scale("200") |>
+  as.raster() |>
+  grid::rasterGrob(width = grid::unit(0.25, "in"), height = grid::unit(0.25, "in"))
+trophies <- seasons |>
+  dplyr::filter(sport == "Basketball", year %in% c(1993, 2005, 2009, 2017)) |>
+  purrr::pmap(\(sport, year, pct, ...) {
+    layer <- ggplot2::annotation_custom(cup, xmin = year, xmax = year, ymin = pct + 0.066, ymax = pct + 0.066)
+    layer$data <- data.frame(sport = sport)
+    layer
+  })
+
+bold_file <- "RobotoCondensed-Bold.ttf"
+systemfonts::register_font("RC", plain = systemfonts::match_fonts("Roboto Condensed")$path, bold = bold_file)
+limits <- dplyr::bind_rows(
+  panel(tibble::tibble(year = c(1985.6, 2026.6), pct = c(0.2, 1.07)), "Basketball"),
+  panel(tibble::tibble(year = 2000, pct = c(-0.05, 1)), "Football")
+)
+
+p <- ggplot2::ggplot(seasons, ggplot2::aes(year, pct)) +
+  ggplot2::geom_blank(data = limits) +
+  ggplot2::geom_rect(data = boxes, inherit.aes = FALSE, fill = streak_fill,
+    ggplot2::aes(xmin = from, xmax = to, ymin = bottom, ymax = top)) +
+  ggplot2::geom_hline(yintercept = 0.5, colour = red, linewidth = 1) +
+  balls +
+  trophies +
+  ggplot2::geom_text(data = decades, family = "RC", fontface = "bold", size = 5,
+    ggplot2::aes(x = (from + to) / 2, y = 1.06, label = label, colour = now)) +
+  ggplot2::geom_text(data = streaks, ggplot2::aes(x = year + dplyr::case_when(year == 1988 ~ -0.12, year == 1989 ~ 0.08, .default = 0), y = pct - 0.075, label = rec), colour = red,
+    family = "RC", fontface = "bold", size = 3.4) +
+  ggplot2::geom_text(data = boxes, family = "RC", fontface = "bold", size = 5, colour = red,
+    ggplot2::aes(x = (from + to) / 2, y = top + 0.045, label = label)) +
+  ggplot2::scale_colour_manual(values = c(`TRUE` = bb_col, `FALSE` = "#9CA3AF"), guide = "none") +
+  ggplot2::scale_x_continuous(breaks = c(1986, seq(1990, 2020, 5), 2026), expand = ggplot2::expansion(add = 0.9)) +
+  ggplot2::scale_y_continuous(breaks = seq(0, 1, 0.25), expand = ggplot2::expansion(add = c(0, 0.03)),
+    labels = \(x) dplyr::case_when(
+      x == 0.5 ~ as.character(glue::glue("<b style='color:{red};font-size:17pt'>.500</b>")),
+      x == 1 ~ "1.000", .default = fmt(x))) +
+  ggplot2::facet_wrap(ggplot2::vars(sport), ncol = 1, scales = "free_y",
+    labeller = ggplot2::as_labeller(heads)) +
+  ggplot2::labs(
+    title = "Wait until basketball season . . .",
+    subtitle = "Win percentage by season across both sports over the last 40 years",
+    caption = paste(
+      "Completed seasons only: football by fall year, basketball by season end",
+      "Data: collegefootballdata.com | sports-reference.com",
+      "Chart by Chris at Bless your Chart", sep = "<br>"
+    ), x = NULL, y = NULL
+  ) +
+  ggplot2::theme_minimal(base_family = "RC", base_size = 15) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(face = "bold", size = 28),
+    plot.subtitle = ggplot2::element_text(size = 15, colour = muted, lineheight = 1.2, margin = ggplot2::margin(b = 10)),
+    plot.caption = ggtext::element_markdown(size = 11, colour = muted, lineheight = 1.3, margin = ggplot2::margin(t = 12)),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    strip.text = ggtext::element_markdown(size = 18, hjust = 0, margin = ggplot2::margin(t = 8, b = 8)),
+    axis.text.y.left = ggtext::element_markdown(),
+    panel.spacing = grid::unit(0.3, "in"),
+    panel.grid.minor = ggplot2::element_blank(), panel.grid.major.x = ggplot2::element_blank(),
+    plot.margin = ggplot2::margin(20, 24, 14, 20),
+    plot.background = ggplot2::element_rect(fill = "white", colour = NA)
+  )
+ggplot2::ggsave("unc_two_sports_down.png", p, width = 12, height = 11, dpi = 200, device = ragg::agg_png)
+
+# Strutting ram (SportsLogos.net, 1996 secondary logo) in the top right corner, lined up with the right edge of the panels
+logo <- magick::image_read("unc_strutting_ram.png") |>
+  magick::image_trim() |>
+  magick::image_scale("x175")
+chart <- magick::image_read("unc_two_sports_down.png")
+left <- magick::image_info(chart)$width - magick::image_info(logo)$width - 66
+magick::image_composite(chart, logo, offset = stringr::str_c("+", left, "+40")) |>
+  magick::image_write("unc_two_sports_down.png")
+
+knitr::include_graphics("unc_two_sports_down.png")
+```
+
+### GT table: Basketball during football's three-season slumps
+
+```{r slump-table, warning=FALSE, message=FALSE}
+# UNC basketball when football had three straight losing seasons.
+# Records are saved in unc_two_sports.csv;
+# rows pair each football fall with the basketball season that starts that fall.
+# Box score theme with the header, grid and UNC bars from byc_204.
+
+# Box score theme
+gt_theme_boxscore <- function(gt_object, ...) {
+  stopifnot(
+    `'gt_object' must be a 'gt_tbl', have you accidentally passed raw data?` = "gt_tbl" %in%
+      class(gt_object)
+  )
+  data <- gt_object[["_data"]]
+
+  gt_object |>
+    gt::opt_table_font(font = list(gt::google_font("News Cycle"), gt::default_fonts()),
+                       weight = 500) |>
+    gt::tab_style(locations = gt::cells_body(),
+                  style = gt::cell_text(font = gt::google_font("News Cycle"), size = gt::px(13))) |>
+    gt::tab_style(
+      locations = gt::cells_column_labels(columns = gt::everything()),
+      style = gt::cell_text(font = gt::google_font("News Cycle"), weight = 650,
+                            size = gt::px(12), color = "#333333")
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_title("title"),
+      style = gt::cell_text(font = gt::google_font("News Cycle"), weight = 650, size = gt::px(16))
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_source_notes(),
+      style = gt::cell_text(font = gt::google_font("News Cycle"), size = gt::px(10.5))
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_body(rows = 1:(nrow(data) - 1)),
+      style = gt::cell_borders(sides = "bottom", color = "#000000", weight = gt::px(1))
+    ) |>
+    gt::tab_options(
+      data_row.padding = 4,
+      table_body.hlines.color = "transparent",
+      column_labels.border.top.style = "none",
+      column_labels.border.bottom.style = "none",
+      heading.align = "center",
+      heading.border.bottom.style = "none",
+      table_body.border.top.style = "none",
+      table_body.border.bottom.color = "white",
+      table.border.bottom.style = "none",
+      table.border.top.style = "none",
+      source_notes.border.lr.style = "none"
+    )
+}
+
+unc_bars <- c("#56a0d3", "#89BDE0", "#BBD9ED")
+ram <- paste0(
+  "data:image/png;base64,",
+  jsonlite::base64_enc(readBin("unc_strutting_ram.png", "raw", file.size("unc_strutting_ram.png")))
+) |>
+  stringr::str_remove_all("\\n")
+unc_logo <- "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png"
+icon_label <- function(sport, text) {
+  gt::html(glue::glue(
+    "<img src='https://a.espncdn.com/redesign/assets/img/icons/ESPN-icon-{sport}.png' ",
+    "style='height:18px;vertical-align:middle;margin-right:5px;'>{text}"
+  ))
+}
+hr_note <- "<hr style='border: none; border-top: 1px solid #ccc; margin: 4px 0 8px 0;'>"
+hr_sign <- "<hr style='border: none; border-top: 1px solid #ccc; margin: 8px 0 8px 0;'>"
+
+# Icon left, centered title + subtitle, icon right
+byc_header <- function(title, subtitle, left_img = unc_logo, right_img = ram) {
+  glue::glue(
+    "<div style='display: flex; justify-content: space-between; align-items: center;'>
+       <div><img src='{left_img}' style='height: 34px; width: auto; vertical-align: middle;'></div>
+       <div style='flex-grow:1; margin-left: 12px; margin-right: 12px'>
+         <span style='display: block; font-weight: bold; text-align: center; font-size: 24px;'>{title}</span>
+         <span style='font-size: 13px; font-weight: normal; display: block; text-align: center; line-height: 1.6; text-transform: none;'>{subtitle}</span>
+       </div>
+       <div><img src='{right_img}' style='height: 50px; width: auto; vertical-align: middle;'></div>
+     </div>"
+  )
+}
+fmt_pct <- \(x) stringr::str_remove(sprintf("%.3f", x), "^0")
+
+# Font color: red below .500, green above; the farther from .500, the darker
+pct_color <- \(x) dplyr::if_else(
+  x < 0.5,
+  scales::gradient_n_pal(c("#7F1D1D", "#E0574C"), values = c(0.2, 0.45))(pmin(pmax(x, 0.2), 0.45)),
+  scales::gradient_n_pal(c("#4CAF50", "#14532D"), values = c(0.65, 0.85))(pmin(pmax(x, 0.65), 0.85))
+)
+
+seasons <- readr::read_csv("unc_two_sports.csv", show_col_types = FALSE) |>
+  dplyr::mutate(slump = dplyr::case_when(
+    dplyr::between(year, 1987, 1989) ~ "1987 to 1989",
+    dplyr::between(year, 2005, 2007) ~ "2005 to 2007",
+    dplyr::between(year, 2024, 2026) ~ "2024 to 2026"
+  )) |>
+  dplyr::filter(!is.na(slump)) |>
+  dplyr::arrange(dplyr::desc(year))
+
+# Raised asterisk for the source note (the table font draws it low)
+note_star <- "<span style='position:relative;top:-0.2em;font-family:Arial,sans-serif;line-height:0;'>*</span>"
+
+# Season-by-season records for the source note, one line per slump
+by_season <- seasons |>
+  dplyr::summarise(
+    fb = stringr::str_c("<b>", year, ":</b> ", fb_w, "-", fb_l, collapse = " <b>|</b> "),
+    bb = stringr::str_c("<b>", season, ":</b> ", bb_w, "-", bb_l, dplyr::if_else(live, note_star, ""), collapse = " <b>|</b> "),
+    .by = slump
+  )
+records_note <- glue::glue(
+  "<div style='display:grid;grid-template-columns:max-content max-content;column-gap:36px;'>",
+  "<span><b>Football</b></span><span><b>Basketball</b></span>",
+  "{stringr::str_c('<span>', by_season$fb, '</span><span>', by_season$bb, '</span>', collapse = '')}</div>"
+)
+
+star <- "<span style='position:absolute;font-family:Arial,sans-serif;font-size:0.95em;top:0.1em;left:100%;'>*</span>"
+slumps <- seasons |>
+  dplyr::summarise(
+    dplyr::across(c(fb_w, fb_l, bb_w, bb_l), sum),
+    live = any(live), .by = slump
+  ) |>
+  dplyr::arrange(dplyr::desc(slump)) |>
+  dplyr::transmute(
+    slump, live,
+    football = stringr::str_c(fb_w, "-", fb_l),
+    fb_pct = fb_w / (fb_w + fb_l), # no ties in these years
+    basketball = stringr::str_c(
+      "<span style='position:relative;'>", bb_w, "-", bb_l, dplyr::if_else(live, star, ""), "</span>"
+    ),
+    bb_pct = bb_w / (bb_w + bb_l)
+  )
+
+slump_tbl <- slumps |>
+  gt::gt(id = "slump") |>
+  gt_theme_boxscore() |>
+  gt::cols_hide(live) |>
+  gt::fmt(columns = c(fb_pct, bb_pct), fns = fmt_pct) |>
+  gt::fmt(columns = basketball, fns = \(x) purrr::map(x, gt::html)) |>
+  gt::cols_label(
+    slump = "Football slump", football = icon_label("football-college", "Football"), fb_pct = "Win %",
+    basketball = icon_label("basketball", "Basketball"), bb_pct = "Win %"
+  ) |>
+  gt::cols_align("center", columns = -slump) |>
+  gt::cols_align("left", columns = slump) |>
+  gt::cols_width(slump ~ gt::px(160), c(football, basketball) ~ gt::px(120), c(fb_pct, bb_pct) ~ gt::px(100)) |>
+  gt::tab_header(title = gt::html(byc_header(
+    "Wait until basketball season . . .",
+    "How UNC basketball did when football had three straight losing seasons, since 1986"
+  ))) |>
+  gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(columns = slump)) |>
+  gt::tab_style(gt::cell_text(size = gt::px(14)), gt::cells_body()) |>
+  gt::tab_style(gt::cell_text(size = gt::px(14)), gt::cells_column_labels()) |>
+  gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(columns = c(fb_pct, bb_pct))) |>
+  gt::data_color(columns = c(fb_pct, bb_pct), fn = pct_color, apply_to = "text") |>
+  gt::tab_options(
+    data_row.padding = gt::px(7),
+    quarto.disable_processing = TRUE,
+    table_body.border.bottom.color = "#000000", # the theme sets this white
+    table_body.border.bottom.style = "solid",
+    table_body.border.bottom.width = gt::px(1)
+  ) |>
+  gt::opt_css(
+    "#slump td.gt_row, #slump th.gt_col_heading {border: 1px solid #000 !important;}
+     #slump .gt_heading {padding-bottom: 10px !important;}"
+  ) |>
+  gt::tab_source_note(gt::html(
+    hr_note,
+    records_note,
+    stringr::str_c("<div style='margin-top:6px;'>", note_star, "2026-27 season through Dec. 29</div>"),
+    "Data: collegefootballdata.com <b>|</b> sports-reference.com",
+    hr_sign, "Table by Chris at Bless your Chart"
+  )) |>
+  gtUtils::gt_border_bars_bottom(unc_bars)
+
+gtUtils::gt_save_crop(slump_tbl, file = "unc_slump_table.png", whitespace = 40, bg = "white")
+
+slump_tbl
+```
+
+### GT table: College football's bowl sponsor landscape
+
+```{r bowl-landscape, warning=FALSE, message=FALSE}
+# The bowl sponsor landscape: every bowl gets a box with its sponsors' logos inside.
+# Sponsors in order, from Wikipedia (bowl_sponsors.csv). Start years and which bowls ended: Wikipedia bowl pages, Dec 2026.
+
+gt_theme_boxscore <- function(gt_object, accent = "#C9A227", body_size = 13,
+                              rule_color = "#111111", ...) {
+  stopifnot(
+    `'gt_object' must be a 'gt_tbl', have you accidentally passed raw data?` =
+      "gt_tbl" %in% class(gt_object)
+  )
+
+  opts <- gt_object[["_options"]]
+  id_row <- which(opts[["parameter"]] == "table_id")
+  table_id <- opts[["value"]][[id_row]]
+  if (is.na(table_id)) {
+    table_id <- gt::random_id()
+    gt_object[["_options"]][["value"]][[id_row]] <- table_id
+  }
+  n_rows <- nrow(gt_object[["_data"]])
+  font <- gt::google_font("News Cycle")
+
+  gt_object |>
+    gt::opt_table_font(font = list(font, gt::default_fonts()), weight = 500) |>
+    gt::tab_style(
+      locations = gt::cells_body(),
+      style = gt::cell_text(font = font, size = gt::px(body_size), color = "#111111")
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_column_labels(),
+      style = gt::cell_text(
+        font = font, weight = 700, size = gt::px(body_size - 2),
+        color = "#111111", transform = "uppercase"
+      )
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_column_spanners(),
+      style = gt::cell_text(font = font, weight = 700, size = gt::px(body_size - 1))
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_title("title"),
+      style = gt::cell_text(font = font, weight = 700, size = gt::px(body_size + 13), align = "left")
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_title("subtitle"),
+      style = gt::cell_text(font = font, weight = 500, size = gt::px(body_size + 1), align = "left", color = "#444444")
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_row_groups(),
+      style = list(
+        gt::cell_text(font = font, weight = 700, size = gt::px(body_size - 1), color = "#111111", transform = "uppercase"),
+        gt::cell_fill(color = "#EDEDED")
+      )
+    ) |>
+    gt::tab_style(
+      locations = list(gt::cells_source_notes(), gt::cells_footnotes()),
+      style = gt::cell_text(font = font, size = gt::px(body_size - 2), color = "#444444")
+    ) |>
+    gt::tab_style(
+      locations = gt::cells_body(rows = seq_len(max(n_rows - 1, 0))),
+      style = gt::cell_borders(sides = "bottom", color = rule_color, weight = gt::px(1))
+    ) |>
+    gt::tab_options(
+      data_row.padding = gt::px(4),
+      heading.align = "left",
+      heading.border.bottom.style = "none",
+      heading.padding = gt::px(2),
+      table_body.hlines.color = "transparent",
+      column_labels.border.top.style = "solid",
+      column_labels.border.top.width = gt::px(4),
+      column_labels.border.top.color = rule_color,
+      column_labels.border.bottom.style = "solid",
+      column_labels.border.bottom.width = gt::px(1.5),
+      column_labels.border.bottom.color = rule_color,
+      column_labels.padding = gt::px(3),
+      row_group.border.top.style = "none",
+      row_group.border.bottom.style = "solid",
+      row_group.border.bottom.width = gt::px(1),
+      row_group.border.bottom.color = rule_color,
+      row_group.padding = gt::px(2),
+      table_body.border.top.style = "none",
+      table_body.border.bottom.style = "solid",
+      table_body.border.bottom.width = gt::px(4),
+      table_body.border.bottom.color = rule_color,
+      table.border.top.style = "none",
+      table.border.bottom.style = "none",
+      source_notes.border.lr.style = "none",
+      ...
+    ) |>
+    gt::opt_css(c(
+      glue::glue("#{table_id} .gt_table {{ font-variant-numeric: tabular-nums; }}"),
+      glue::glue("#{table_id} .gt_col_heading {{ letter-spacing: 0.06em; }}")
+    ))
+}
+
+
+logo_uri <- function(file) {
+  path <- file.path("logos", file)
+  if (stringr::str_ends(file, "svg")) {
+    return(base64enc::dataURI(file = path, mime = "image/svg+xml"))
+  }
+  small <- tempfile(fileext = ".png")
+  magick::image_read(path)[1] |>
+    magick::image_background("white") |>
+    magick::image_border("white", "1x1") |> # so only white edges get trimmed
+    magick::image_trim(fuzz = 4) |>
+    magick::image_resize("260x130") |>
+    magick::image_write(small, format = "png")
+  base64enc::dataURI(file = small, mime = "image/png")
+}
+
+# line = which row of boxes inside the section; wide = logos across in that bowl's box
+layout <- tibble::tribble(
+  ~section, ~line, ~bowl, ~label, ~wide,
+  "Playoff bowls", 1, "Rose Bowl", "Rose", 4,
+  "Playoff bowls", 1, "Fiesta Bowl", "Fiesta", 3,
+  "Playoff bowls", 1, "Orange Bowl", "Orange", 3,
+  "Playoff bowls", 1, "Sugar Bowl", "Sugar", 2,
+  "Playoff bowls", 1, "Cotton Bowl", "Cotton", 2,
+  "Playoff bowls", 1, "Peach Bowl", "Peach", 1,
+  "Started before 2000", 1, "Holiday Bowl", "Holiday", 4,
+  "Started before 2000", 1, "Independence Bowl", "Independence", 3,
+  "Started before 2000", 1, "Las Vegas Bowl", "Las Vegas", 3,
+  "Started before 2000", 1, "Pop-Tarts Bowl", "Pop-Tarts", 3,
+  "Started before 2000", 1, "Citrus Bowl", "Citrus", 3,
+  "Started before 2000", 1, "Music City Bowl", "Music City", 3,
+  "Started before 2000", 2, "Sun Bowl", "Sun", 3,
+  "Started before 2000", 2, "Rate Bowl", "Cactus", 3,
+  "Started before 2000", 2, "Idaho Potato Bowl", "Famous Idaho Potato", 3,
+  "Started before 2000", 2, "68 Ventures Bowl", "68 Ventures", 3,
+  "Started before 2000", 2, "Alamo Bowl", "Alamo", 2,
+  "Started before 2000", 2, "Gator Bowl", "Gator", 2,
+  "Started before 2000", 2, "Liberty Bowl", "Liberty", 1,
+  "Started before 2000", 2, "ReliaQuest Bowl", "ReliaQuest", 1,
+  "Started in the 2000s", 1, "Texas Bowl", "Texas", 3,
+  "Started in the 2000s", 1, "Birmingham Bowl", "Birmingham", 3,
+  "Started in the 2000s", 1, "Military Bowl", "Military", 3,
+  "Started in the 2000s", 1, "Gasparilla Bowl", "Gasparilla", 3,
+  "Started in the 2000s", 2, "Hawaii Bowl", "Hawaii", 2,
+  "Started in the 2000s", 2, "Duke's Mayo Bowl", "Duke's Mayo", 2,
+  "Started in the 2000s", 2, "New Orleans Bowl", "New Orleans", 2,
+  "Started in the 2000s", 2, "Armed Forces Bowl", "Armed Forces", 2,
+  "Started in the 2000s", 2, "New Mexico Bowl", "New Mexico", 2,
+  "Started in the 2000s", 2, "Poinsettia Bowl", "Poinsettia", 1,
+  "Started in 2010 or later", 1, "Cure Bowl", "Cure", 3,
+  "Started in 2010 or later", 1, "Boca Raton Bowl", "Boca Raton", 3,
+  "Started in 2010 or later", 1, "First Responder Bowl", "First Responder", 2,
+  "Started in 2010 or later", 1, "Arizona Bowl", "Arizona", 2,
+  "Started in 2010 or later", 1, "Salute to Veterans Bowl", "Salute to Veterans", 2,
+  "Started in 2010 or later", 1, "Frisco Bowl", "Frisco", 2,
+  "Started in 2010 or later", 1, "Pinstripe Bowl", "Pinstripe", 1,
+  "Started in 2010 or later", 1, "Fenway Bowl", "Fenway", 1,
+  "Started in 2010 or later", 1, "Myrtle Beach Bowl", "Myrtle Beach", 1,
+  "Started in 2010 or later", 1, "Xbox Bowl", "Frisco Classic", 1,
+  "Started in 2010 or later", 1, "San Juan Bowl", "San Juan", 1,
+  "Started in 2010 or later", 1, "Puerto Rico Bowl", "Puerto Rico", 1,
+  "Gone", 1, "San Francisco Bowl", "San Francisco", 2,
+  "Gone", 1, "LA Bowl", "LA", 2,
+  "Gone", 1, "Bahamas Bowl", "Bahamas", 2,
+  "Gone", 2, "Motor City Bowl", "Motor City", 1,
+  "Gone", 2, "GameAbove Sports Bowl", "GameAbove", 1,
+  "Gone", 2, "Houston Bowl", "Houston", 1,
+  "Gone", 2, "Aloha Bowl", "Aloha", 1,
+  "Gone", 2, "Oahu Bowl", "Oahu", 1
+)
+
+# San Antonio fiesta palette; gray is only for the bowls that are gone
+section_colors <- c(
+  "Playoff bowls" = "#D42A73", "Started before 2000" = "#D9630F", "Started in the 2000s" = "#00878A",
+  "Started in 2010 or later" = "#5E3C99", "Gone" = "#7A7F87"
+)
+
+sponsors <- readr::read_csv("bowl_sponsors.csv", show_col_types = FALSE)
+stopifnot(setequal(layout$bowl, sponsors$bowl), !anyDuplicated(layout$bowl))
+
+boxes <- sponsors |>
+  dplyr::distinct(bowl, sponsor, .keep_all = TRUE) |>
+  dplyr::mutate(logo = dplyr::coalesce(logo_then, logo)) |> # logo_then = the version used during its bowl years
+  dplyr::mutate(
+    mark = purrr::map2_chr(logo, sponsor, \(file, name) {
+      if (is.na(file)) {
+        text <- stringr::str_replace(name, "Galleryfurniture", "Gallery<br>furniture")
+        return(stringr::str_glue("<span style='font-size:12px;font-weight:700;line-height:1.05;color:#333333;text-align:center;'>{text}</span>"))
+      }
+      stringr::str_glue("<img src='{logo_uri(file)}' style='max-width:74px;max-height:36px;'>")
+    }),
+    cell = stringr::str_glue("<div style='width:80px;height:42px;display:flex;align-items:center;justify-content:center;'>{mark}</div>")
+  ) |>
+  dplyr::summarise(logos = stringr::str_c(cell, collapse = ""), .by = bowl)
+
+lines <- layout |>
+  dplyr::left_join(boxes, by = dplyr::join_by(bowl)) |>
+  dplyr::mutate(
+    first = dplyr::row_number() == 1,
+    edge = dplyr::if_else(first, "none", stringr::str_c("1px solid ", section_colors[section], "66")),
+    box = stringr::str_glue(
+      "<div style='flex:{wide} 0 auto;border-left:{edge};padding:0 5px;'>",
+      "<div style='font-size:16.5px;font-weight:700;line-height:20px;text-align:center;white-space:nowrap;color:white;background:{section_colors[section]};border-radius:3px;padding:2px 3px;margin-bottom:6px;'>{label}</div>",
+      "<div style='display:grid;grid-template-columns:repeat({wide},80px);justify-content:center;column-gap:4px;row-gap:3px;'>{logos}</div></div>"
+    ),
+    # The playoff row has room to spare, so its logos run bigger
+    box = dplyr::if_else(
+      section == "Playoff bowls",
+      box |>
+        stringr::str_replace_all("80px", "104px") |>
+        stringr::str_replace_all("height:42px", "height:52px") |>
+        stringr::str_replace_all("max-width:74px;max-height:36px", "width:96px;height:44px;object-fit:contain") |>
+        stringr::str_replace_all("font-size:16.5px", "font-size:19px") |>
+        stringr::str_replace_all("font-size:12px", "font-size:15px"),
+      box
+    ),
+    .by = c(section, line)
+  ) |>
+  dplyr::summarise(line_html = stringr::str_c("<div style='display:flex;'>", stringr::str_c(box, collapse = ""), "</div>"), .by = c(section, line))
+
+frames <- lines |>
+  dplyr::summarise(
+    inside = stringr::str_c(line_html, collapse = "<div style='height:12px;'></div>"), .by = section
+  ) |>
+  dplyr::mutate(frame = stringr::str_glue(
+    "<div style='position:relative;border:1.5px solid {section_colors[section]};padding:16px 4px 8px;margin-top:12px;flex:1 1 auto;'>",
+    "<div style='position:absolute;top:-12px;left:0;right:0;text-align:center;line-height:22px;'><span style='background:white;padding:0 10px;font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:{section_colors[section]};'>{section}</span></div>",
+    "{inside}</div>"
+  ))
+f <- purrr::set_names(frames$frame, frames$section)
+
+bands <- tibble::tibble(band = c(
+  f[["Playoff bowls"]],
+  f[["Started before 2000"]],
+  stringr::str_c("<div style='display:flex;gap:14px;'>", f[["Started in the 2000s"]], f[["Gone"]], "</div>"),
+  f[["Started in 2010 or later"]]
+))
+
+tbl_landscape <- bands |>
+  gt::gt(id = "landscape") |>
+  gt::fmt_markdown(columns = band) |>
+  gt::cols_width(band ~ gt::px(1840)) |>
+  gt::tab_header(
+    title = "College football's bowl sponsor landscape",
+    subtitle = "50 bowls since 1997. Read each box left to right, oldest sponsor first"
+  ) |>
+  gt::tab_source_note(gt::html(stringr::str_c(
+    "<hr>Bowls go by their current or last name. The Cactus was the Rate Bowl through 2025, and the Frisco Classic was the Xbox Bowl. Not shown: bowls with no sponsor listed and the national championship game.<br>",
+    "Where we could find it, past sponsors show the logo they used back then. Some are the bowl's own logo from that year.<br>",
+    "Data: Wikipedia | Logos: Logopedia, Wikipedia, SportsLogos.net and company websites<br>Table by Chris at Bless your chart"
+  ))) |>
+  gt_theme_boxscore(body_size = 14) |>
+  gt::tab_style(gt::cell_borders(sides = "all", style = "hidden"), gt::cells_body()) |>
+  gt::tab_options(data_row.padding = gt::px(5), column_labels.hidden = TRUE, quarto.disable_processing = TRUE) |>
+  gt::opt_css(stringr::str_c(
+    "#landscape td p { margin: 0; } #landscape .gt_row, #landscape .gt_row * { overflow: visible !important; }",
+    "#landscape .gt_title { font-size: 36px !important; } #landscape .gt_subtitle { font-size: 18px !important; padding-bottom: 8px; }"
+  )) |>
+  gtUtils::gt_border_bars_bottom(unname(section_colors[c("Playoff bowls", "Started before 2000", "Started in the 2000s", "Started in 2010 or later")]))
+
+# gt_save_crop() renders in a 992px window, which would cut this off
+wide_png <- tempfile(fileext = ".png")
+gtExtras::gtsave_extra(tbl_landscape, wide_png, zoom = 2, expand = 5, vwidth = 1940)
+magick::image_read(wide_png) |>
+  magick::image_trim() |>
+  magick::image_border("white", "40x40") |>
+  magick::image_write("bowl_landscape.png")
+
+knitr::include_graphics("bowl_landscape.png")
+```
+
