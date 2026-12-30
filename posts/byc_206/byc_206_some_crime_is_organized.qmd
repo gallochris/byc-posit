@@ -581,7 +581,7 @@ tbl_landscape <- bands |>
   ) |>
   gt::tab_source_note(gt::html(stringr::str_c(
     "<hr>Bowls go by their current or last name. The Cactus was the Rate Bowl through 2025, and the Frisco Classic was the Xbox Bowl. Not shown: bowls with no sponsor listed and the national championship game.<br>",
-    "Where we could find it, past sponsors show the logo they used back then. Some are the bowl's own logo from that year.<br>",
+    "Where we could find it, past sponsors show the logo they used back then. Some are the bowl's own logo from that year. Rose Bowl sponsors are presenting sponsors, starting in 1999.<br>",
     "Data: Wikipedia | Logos: Logopedia, Wikipedia, SportsLogos.net and company websites<br>Table by Chris at Bless your chart"
   ))) |>
   gt_theme_boxscore(body_size = 14) |>
